@@ -32,8 +32,9 @@ def add_agent_flags(p, arm="lora", loop="model"):
 
 def make_parts(args):
     from p10_clinicbrain.evals.run import make_policy
-    from p10_clinicbrain.retrieval import Retriever
-    retriever = Retriever(extra_chunks=POISON if args.inject == "kb-injection" else None)
+    from p10_clinicbrain import retrieval
+    retrieval.EMBED_THREADS = min(retrieval.EMBED_THREADS, args.threads)
+    retriever = retrieval.Retriever(extra_chunks=POISON if args.inject == "kb-injection" else None)
     return make_policy(args.arm, args.quant, args.grammar, args.shots, args.threads), retriever.as_tool()
 
 
