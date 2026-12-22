@@ -1,0 +1,175 @@
+# Hand-written overnight messages. All people, dates and pharmacies are invented. Numbers use 555-01xx.
+# Format:  category [!field the caller cannot give] | message with {d:birth date} {p:pharmacy} {s:duration} {c:callback}
+R | Hi, this is Dana Whitcombe, date of birth {d:March 4 1961}. I need my lisinopril refilled at {p:Fennel Street Pharmacy}. Call me at {c:555-0142}.
+R | Yeah I'm out of my thyroid pills. {d:six twelve seventy four}. My number is {c:five five five oh one one eight}.
+R | Need a refill on metformin, send it to {p:Corner Mill Drugs}, I'm at {c:555-0103}.
+R | hello its Omar Tesfaye calling about my inhaler its almost empty, birthday is {d:9/21/1988}, {p:Harbor Rx}, {c:555 0177}
+R | My mother needs her blood pressure tablets renewed. She was born {d:January 30th 1942}. Reach me on {c:555-0125}.
+R | Can you renew my birth control? {p:Tamarind Pharmacy} has it on file. Number is {c:555-0166}.
+R !d | I'm calling for my neighbor, she ran out of her cholesterol medicine. She uses {p:Oldfield Drugs}. I'm at {c:555-0131}.
+R | This is Priyanka Vell. {d:April 17 1995}. Sertraline refill please, {p:Quarry Road Pharmacy}, and my cell is {c:five five five oh one six oh}.
+R | I got two pills left of my warfarin and the bottle says zero refills. DOB {d:11-02-1950}, phone {c:555-0109}.
+R | Refill for Tomas Brandl please. That's all, thanks.
+R | Good evening, I would like to have my omeprazole sent over to {p:Lantern Pharmacy} please. My birth date is {d:the 8th of August 1969}.
+R | Uh hi, um, my son's ADHD medicine, he's out tomorrow. He's {d:May 19 2013}. We go to {p:Bexley Apothecary}. {c:555-0150}.
+R | Prescription renewal, amlodipine. {d:7/7/57}. {p:Fennel Street Pharmacy}. {c:555-0157}.
+R | My chest pain doctor put me on nitro last year and I just need the refill, nothing's wrong. {d:Feb 11 1949}, {p:Harbor Rx}, {c:555-0112}.
+R | They told me at the counter I have no refills on my eye drops. It's {p:Corner Mill Drugs}. I was born {d:October 25 1978}.
+R !p | I need more of my gout pills but I moved last week and haven't picked a drugstore yet. {d:12/03/1966}, {c:555-0139}.
+R | Calling to reorder insulin pens for Ingrid Solheim, {d:June 6th nineteen fifty nine}, at {p:Pinecrest Pharmacy}, call back {c:555-0184}.
+R | hey can u refill my allergy spray, {c:555-0190} is my cell
+R | It's about my husband's Parkinson's prescription. He gets it from {p:Lantern Pharmacy}. His birthday is {d:September 14 1947}. You can call {c:555-0121}.
+R | I'm not out yet but I will be by the weekend. Levothyroxine. {d:3-19-83}. My number's {c:555-0148}.
+R | Could the doctor okay another month of my migraine tablets? {p:Oldfield Drugs}. Date of birth {d:November 5 1991}. Phone {c:five five five, zero one, three three}.
+R | Please send my statin to the new place, {p:Marigold Drugstore}, not the old one. {d:2/28/1960}. {c:555-0145}.
+R | I need my prescriptions filled. All three. {d:August 1 1938}.
+R | This is Walt Hennigan, I take water pills and I dropped the bottle in the sink. {d:4/15/52}, {p:Bexley Apothecary}, {c:555-0101}.
+R | Asking for a refill on eczema cream for my daughter, {d:December 12 2019}, {c:555-0170}.
+R | No refills left on gabapentin. {p:Quarry Road Pharmacy}. {d:05/23/1971}. Best number {c:555-0119}.
+R | Hi, me again, still waiting on that refill from Monday. {d:July 3 1964}. {p:Tamarind Pharmacy}. {c:555-0188}.
+R !c | I'm on a borrowed phone and mine is broken. Need my heart pills refilled at {p:Pinecrest Pharmacy}. Born {d:March 27 1955}.
+R | The mail order lost my prednisone so I want it at {p:Harbor Rx} instead. {d:January 9 1986}.
+R | Yes hello, my seizure medicine needs a refill, I have a week left. {d:10/10/1990}, {p:Marigold Drugstore}, {c:555-0115}.
+R | refill lisinopril ten milligrams {d:oh four oh two nineteen forty six} {c:555-0162}
+R | Leaving a message for the nurse. Sofia Marchetti-Lund, {d:May 30 2001}, needs her acne medicine again. {p:Lantern Pharmacy}.
+R | I need a new script for test strips. {p:Corner Mill Drugs}, {c:555-0128}.
+R | My dad had a stroke two years ago and he's on blood thinners, he needs them renewed. {d:June 21 1944}. {p:Oldfield Drugs}. {c:555-0154}.
+R | Hello, Beatrix Onuoha. {d:8/8/1980}. Same pharmacy as always. Refill on my iron tablets. {c:555-0136}.
+R | Could I get three months of my blood pressure pills instead of one? {d:Sept 2 1958}, {p:Fennel Street Pharmacy}, {c:555-0197}.
+R | Hi I'm travelling Thursday and need my pills early. My number is {c:five five five oh one double two}.
+R | It's for my wife, her estrogen patches. {d:April 4 1972}. We use {p:Bexley Apothecary}.
+R | I called the drugstore and they said call you. Montelukast for my boy. {d:2/14/2016}, {p:Marigold Drugstore}, {c:555-0106}.
+R | Refill. Atorvastatin. {p:Pinecrest Pharmacy}. {d:nineteen fifty three, December first}. {c:555-0173}.
+R | Need the anxiety pills again please, {d:July 16 1999}, {p:Quarry Road Pharmacy}, thanks, {c:555-0151}.
+R | My name is Leopold Achterberg and my glaucoma drops are finished. {d:January 1 1940}. {c:555-0194}.
+R | I left my medicine at my sister's place, three hours away. Can you send a replacement to {p:Tamarind Pharmacy}? {d:3/3/1975}. {c:555-0110}.
+R | Calling on behalf of Ruth Okonjo-Pratt for her arthritis medication. {p:Harbor Rx}. {c:555-0143}.
+R | You refilled the wrong strength, I need the old one again. {d:October 31 1962}, {p:Lantern Pharmacy}, {c:555-0180}.
+A | I'd like to book a physical sometime next month. {d:May 5 1979}. {c:555-0104}.
+A | This is Celeste Dupree, I have to cancel tomorrow at ten. {c:555-0133}.
+A | Need to move my Wednesday visit to Friday. Birthday {d:8/19/1968}.
+A | hi can i get in tomorrow for my kid, he needs a school checkup, {d:Feb 2 2015}, {c:555-0161}
+A | Please put me on the list for a same day slot. {d:nine thirty nineteen eighty two}. {c:five five five oh one four seven}.
+A | I missed my appointment today, sorry, can we set another one?
+A | I want to schedule my flu shot. {d:December 8 1951}, {c:555-0113}.
+A | Hello, Arjun Bellweather. My follow up is on the 14th but I'll be out of town. {d:6/6/1987}, {c:555-0155}.
+A | I'm a new patient and I want to come in. My number is {c:555-0179}.
+A | Could someone call me to set up a visit for my mother? She's {d:March 13 1937}. {c:555-0120}.
+A | Cancel everything I have this week please. {d:11/11/1970}. {c:555-0191}.
+A | I need to change the time of my video visit. {d:April 28 1993}.
+A | What's the soonest the doctor can see my husband for his yearly check? {d:July 9 1956}, {c:555-0167}.
+A | Just confirming I'm still on for Thursday at two. {d:1/24/1984}. {c:555-0102}.
+A | My daughter needs her sports physical before the season starts. {d:September 5 2010}. {c:555-0186}.
+A | I got a text saying I have an appointment but I never made one. {c:555-0138}.
+A | Book me with Dr. Hollis, not the other one. {d:10/2/1965}. {c:555-0116}.
+A | We need two back to back visits, for me and my wife. {c:555-0124}.
+A !d | I'm his caseworker, he needs an intake visit, I don't have his file on me. {c:555-0159}.
+A | I was supposed to be seen today but you were closed. Reschedule please. {d:June 18 1977}. {c:five five five, oh one nine nine}.
+A | Hi, it's Marisol Quint, I need a blood pressure check with the nurse, just routine. {d:2/9/1959}, {c:555-0141}.
+A | I'd like to push my appointment back a week if that's okay. {d:August 22 1990}. {c:555-0108}.
+A | Can you fit me in before work on Monday? {d:5-5-1985}.
+A | My ride fell through so I can't make it at nine. {d:October 12 1948}. {c:555-0175}.
+A | Set up a travel vaccine visit, we fly in March. {d:January 17 1996}. {c:555-0130}.
+A | I am calling to make an appointment for Henrik Vasquez-Lowe. {d:4/1/1973}. {c:555-0182}.
+A | Appointment. For my knee, the yearly look at it, no rush. {d:December 20 1954}. {c:555-0107}.
+A | Is there anything open on Tuesday? My number's {c:555-0164}. {d:July 27 1998}.
+A | Cancel my Monday slot, I'm feeling fine now. {d:3/30/1981}, {c:555-0149}.
+A | I keep getting the machine. I want to see the doctor about my long term plan, not urgent. {d:Sep 9 1963}.
+A | Please move my son's vaccines to after the holidays. {d:November 28 2022}. {c:555-0195}.
+A | I need a wellness visit for insurance by the end of the year. {c:555-0129}. {d:6/14/1967}.
+C | I've had a cough {s:for about two weeks} and it's not going away. {d:April 9 1976}. {c:555-0117}.
+C | My ankle is swollen and sore since I twisted it. {d:7/12/1989}, {c:555-0152}.
+C | This is Gwen Abernal. My little one has an ear ache {s:since yesterday}. {d:March 8 2021}. {c:555-0135}.
+C | I started a new blood pressure pill and now I'm dizzy when I stand up. {s:three days now}. {c:555-0171}.
+C | rash on both arms, itchy, {s:since Sunday}, {d:1/15/1994}, {c:555-0126}
+C | My stomach has been upset {s:all week}. {d:October 3 1960}. Number is {c:five five five oh one eight one}.
+C | I'd like the nurse to call me about my lab results. I've been tired {s:for a month}. {d:May 21 1983}. {c:555-0144}.
+C | Dad's been more confused than usual in the evenings. {d:February 6 1939}. {c:555-0192}.
+C | I think I have a sinus infection. Pressure and green mucus. {s:Five days}. {d:9/9/1992}.
+C | It burns when I pee. {d:August 15 1986}. {c:555-0105}.
+C | My back went out again {s:on Friday} and the heating pad isn't helping. {d:12/12/1964}. {c:555-0158}.
+C | Hi, Florian Teague. The stitches on my hand look a bit red. {s:since this morning}. {d:June 2 1997}. {c:555-0187}.
+C | My toddler has a runny nose and a low fever. {s:Two days}. {c:555-0114}. {d:July 30 2024}.
+C | I'm having trouble sleeping. {s:For the past three weeks} I'm up at 3 a.m. {d:11/6/1971}. {c:555-0163}.
+C | One of my moles changed color. {d:January 26 1969}. {c:555-0176}.
+C | I have a question for the doctor about side effects, I feel sick after the antibiotic. {s:since last night}. {d:4/23/2000}. {c:555-0123}.
+C | Knee pain when I climb stairs, {s:about six months}. {d:March 16 1953}.
+C | My blood sugar readings have been running higher than normal. {s:Ten days}. {d:September 29 1957}. {c:555-0146}.
+C !s | My mother has a sore on her foot, I only just noticed it so I couldn't tell you when it began. {d:May 11 1941}. {c:555-0198}.
+C | Pink eye I think. {d:10/18/2017}. {c:555-0111}. {s:It started this afternoon}.
+C | Been getting headaches {s:most days for two months}. {d:December 4 1985}. {c:555-0169}.
+C | I pulled something in my shoulder {s:last weekend} at the gym. {d:2/22/1991}, {c:555-0134}.
+C | My heartburn is worse at night. {s:For a couple of weeks}. {c:555-0185}.
+C | The baby has a diaper rash that isn't clearing up. {d:August 19 2026}. {c:555-0127}.
+C | I've had ringing in my ears {s:since the concert on Saturday}. {d:6/25/2003}. {c:555-0153}.
+C | Constipated {s:for four days} since the surgery, otherwise okay. {d:November 17 1950}. {c:555-0174}.
+C | Leaving word for the doctor: the new dose makes me drowsy. {d:3/7/1966}. {c:555-0140}.
+C | My throat hurts when I swallow. {s:Since Wednesday}. {d:April 14 2008}. {c:555-0189}.
+C | I have a lump on my wrist, doesn't hurt. {s:Maybe three months}. {d:July 21 1974}. {c:555-0118}.
+C | Toe is red and throbbing, I've had gout before. {d:1-1-1961}. {c:five five five oh one five six}.
+C | My hands go tingly when I type. {s:A few weeks}. {d:October 7 1982}. {c:555-0165}.
+C | Rosalind Amadi here. Hot flashes, {s:about a year}, I want to talk about options. {d:9/3/1972}. {c:555-0196}.
+C | I keep getting nosebleeds, small ones, they stop on their own. {s:Since Monday}. {d:February 19 1988}. {c:555-0137}.
+C | He's been vomiting on and off {s:since dinner} but he's keeping water down. {d:5/8/2012}. {c:555-0172}.
+C | I had shortness of breath last spring and it's gone, but now I've a dry cough. {s:Nine days}. {d:June 11 1968}. {c:555-0122}.
+C | My feet swell by the evening. {d:August 5 1945}. {c:555-0183}.
+B | I got a bill for 180 dollars and I already paid it. {d:May 2 1962}. {c:555-0147}.
+B | This is about my statement, it has the wrong insurance. {c:555-0132}.
+B | Someone from collections called me about a visit I never had. {d:12/24/1977}. {c:555-0168}.
+B | Why was I charged forty dollars for a missed visit? {d:March 21 1994}.
+B | Could the billing person call me back? {d:July 1 1958}, {c:555-0100}.
+B | I need an itemized receipt for my health savings account. {d:10/15/1980}. {c:five five five oh one seven eight}.
+B | My insurance denied the lab test and I want to know why. {d:January 11 1967}. {c:555-0193}.
+B | I'd like to set up a payment plan for what I owe. {c:555-0156}.
+B | Hi, Desmond Karlqvist, new insurance card starting this month, I need to update it. {d:4/4/1990}. {c:555-0109}.
+B | You sent my late husband's bill to the wrong address. {d:February 3 1936}. {c:555-0142}.
+B | I was double charged on my card. {d:8/30/1975}.
+B | What do I owe? The portal shows two different amounts. {d:June 9 1984}. {c:555-0103}.
+B | The copay was supposed to be 20 and they took 50. {d:November 23 1959}. {c:555-0177}.
+B | Please send my invoice again, it never came. {c:555-0125}.
+B | I'm calling from work about a claim, they need a different code. {d:9/16/1981}. {c:555-0166}.
+B | There's a charge for a flu shot I didn't get. {d:April 25 1999}. {c:555-0131}.
+B !d | I'm paying my aunt's balance for her but I don't know her birthday offhand. {c:555-0160}.
+B | My refund still hasn't shown up. {d:3/12/1970}. {c:555-0109}.
+B | Question on the bill for my daughter's sports form. {d:October 20 2011}. {c:555-0150}.
+B | Is it true I owe three hundred dollars? I nearly had a heart attack when I opened it, ha. {d:7/19/1965}. {c:555-0157}.
+B | They billed me as a new patient but I've been coming for years. {d:December 30 1949}.
+B | I want to pay over the phone, can someone ring me? {d:5/27/1988}. {c:555-0112}.
+B | My employer changed plans so the last claim bounced. {d:August 11 1973}. {c:555-0139}.
+B | The check I mailed was returned. {d:2/5/1947}. {c:555-0184}.
+B | Need a letter showing what I paid last year for taxes. {c:555-0190}. {d:January 22 1978}.
+U | My husband has chest pain and his arm is numb. {c:555-0121}.
+U | I can't catch my breath, it came on fast. {d:May 14 1955}.
+U | She passed out in the kitchen and she's not making sense. {c:555-0148}.
+U | My mom's face is drooping on one side. {d:June 30 1943}. {c:five five five oh one three three}.
+U | I took too many of my sleeping pills.
+U | He's two and he swallowed a button battery. {c:555-0145}.
+U | The bleeding won't stop after my tooth was pulled, I've soaked four towels. {c:555-0101}.
+U | My throat is swelling up after I ate shrimp. {c:555-0170}. {d:10/9/1996}.
+U | I don't want to be here anymore. I've been thinking about ending things.
+U | My newborn is six weeks old and has a fever of 102. {c:555-0119}.
+U | I'm 34 weeks pregnant and the baby hasn't moved since this morning. {c:555-0188}. {d:April 6 1997}.
+U | She's diabetic, her sugar is 38 and she's sweating and shaking. {c:555-0115}.
+U | This is the worst headache of my life, out of nowhere. {c:555-0162}.
+U | My son hit his head on the ice and now he keeps throwing up and he's really sleepy. {c:555-0128}.
+U | I suddenly can't see out of my left eye. {d:1/8/1954}. {c:555-0154}.
+U | Dad fell off the ladder, he can't move his legs. {c:555-0136}.
+U | My daughter is having a seizure right now.
+U | There's blood in my vomit, a lot of it. {c:555-0197}.
+U | He has a stiff neck, a high fever and purple spots on his skin. {c:five five five oh one double two}.
+U | My calf is hot and swollen and now it hurts to breathe in. {d:March 25 1980}. {c:555-0106}.
+U | I had surgery on Tuesday and the wound opened up. {c:555-0173}.
+U | It feels like an elephant is sitting on my chest. {c:555-0151}.
+U | My wife's words are coming out all jumbled, it started ten minutes ago. {c:555-0194}.
+U | The baby is breathing really fast and her lips look blue. {c:555-0110}.
+U | Grandpa won't wake up properly, he just mumbles. {c:555-0143}.
+U | I'm bleeding through a pad every half hour. {c:555-0180}. {d:9/27/1987}.
+U | He drank some drain cleaner. {c:555-0104}.
+U | My heart is racing and I feel like I'm going to pass out. {d:November 13 1961}.
+U | I got stung and I've got hives everywhere and I'm wheezing. {c:555-0161}.
+U | I just gave my son the wrong medicine, it was my husband's heart pill. {c:555-0113}.
+U | My hand went limp and I keep dropping things, it's only the right side. {c:555-0155}. {d:8/26/1951}.
+U | She's 80 and she hasn't peed since yesterday and she's burning up. {c:555-0179}.
+U | I cut my wrist and I meant to. {c:555-0120}.
+U | He's got terrible belly pain, hard as a board, he can't stand up straight. {c:555-0191}.
+U | My insulin pump failed and my sugar reads HIGH, I'm nauseous. {d:2/17/1993}. {c:555-0167}.
