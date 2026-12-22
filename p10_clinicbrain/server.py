@@ -7,6 +7,7 @@ one whole sentence, ready for text to speech.
 from __future__ import annotations
 
 import json
+import queue
 import threading
 import time
 
@@ -26,16 +27,32 @@ def create_app(agent) -> FastAPI:
     app = FastAPI(title="Nightdesk")
     one_at_a_time = threading.Lock()     # one model, one prompt cache
 
-    @app.post("/chat")
-    def chat(turn: ChatTurn) -> StreamingResponse:
-        def events():
-            start = time.perf_counter()
+    def work(turn: ChatTurn, out: queue.Queue) -> None:
+        """Run the whole turn, even if nobody is listening any more."""
+        start = time.perf_counter()
+        try:
             with one_at_a_time:
                 for event in agent.handle(turn.call_id, turn.text):
                     event["at_ms"] = round((time.perf_counter() - start) * 1000)
-                    yield f"event: {event['type']}\ndata: {json.dumps(event)}\n\n"
-                finished = agent.traces[turn.call_id].done
-            yield f"event: done\ndata: {json.dumps({'call_finished': finished})}\n\n"
+                    out.put(event)
+                out.put({"type": "done", "call_finished": agent.traces[turn.call_id].done})
+        except Exception as error:
+            out.put({"type": "failed", "text": type(error).__name__})
+            raise
+        finally:
+            out.put(None)
+
+    # [S24] The model lock lives in its own thread. It used to live in the response stream, and a caller
+    # who hung up mid-reply left it locked, so every later call waited forever.
+    @app.post("/chat")
+    def chat(turn: ChatTurn) -> StreamingResponse:
+        out: queue.Queue = queue.Queue()
+        threading.Thread(target=work, args=(turn, out), daemon=True).start()
+
+        def events():
+            while (event := out.get()) is not None:
+                body = {"call_finished": event["call_finished"]} if event["type"] == "done" else event
+                yield f"event: {event['type']}\ndata: {json.dumps(body)}\n\n"
         return StreamingResponse(events(), media_type="text/event-stream")
 
     @app.get("/records")

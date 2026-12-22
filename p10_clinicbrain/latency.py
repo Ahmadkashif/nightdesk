@@ -21,12 +21,13 @@ from p10_clinicbrain.tools import ToolBox
 
 
 def first_sentence_ms(url: str, call_id: str, text: str) -> float:
-    start = time.perf_counter()
-    with requests.post(url, json={"call_id": call_id, "text": text}, stream=True, timeout=60) as reply:
+    """Time to the first `say` event. Reads on to the end, so the next call starts on an idle model."""
+    start, first = time.perf_counter(), float("nan")
+    with requests.post(url, json={"call_id": call_id, "text": text}, stream=True, timeout=170) as reply:
         for line in reply.iter_lines():
-            if line == b"event: say":
-                return (time.perf_counter() - start) * 1000
-    return float("nan")
+            if line == b"event: say" and first != first:   # NaN is the only value not equal to itself
+                first = (time.perf_counter() - start) * 1000
+    return first
 
 
 def p95(values: list[float]) -> float:
@@ -46,6 +47,7 @@ def measure(policy, searcher, loop: str, n: int, budget_ms: int, port: int, labe
     for name, cases in groups.items():
         times = [first_sentence_ms(url, f"{name[:3]}-{i}", c["text"]) for i, c in enumerate(cases[:n])]
         p50, high = statistics.median(times), p95(times)
+        print(f"{name}: " + " ".join(f"{t:.0f}" for t in times) + f" ms, load {load_average()}", flush=True)
         saved[name] = {"p50": p50, "p95": high, "n": len(times)}
         rows.append([name, len(times), round(p50), round(high), "yes" if p50 <= budget_ms else "NO"])
     tokens = [(g.new_tokens - 1) / ((g.total_ms - g.ttft_ms) / 1000) for g in policy.log if g.new_tokens > 5]

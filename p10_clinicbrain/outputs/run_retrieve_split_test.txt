@@ -1,0 +1,8 @@
+cores0-7 busy 23%
+23 policy questions (test), 28 chunks, load 5.33
+mode    recall@1  recall@5  p50 ms  p95 ms  missed
+------  --------  --------  ------  ------  ------------------------
+bm25    0.609     0.783     0.153   0.251   q012 q013 q023 q028 q035
+dense   0.739     0.913     9.700   14.933  q018 q024
+hybrid  0.652     0.913     11.268  17.855  q023 q035
+cores0-7 busy 44%

@@ -1,5 +1,7 @@
 """The loop, tested with scripted policies: no model needed, so it is fast."""
 import json
+import time
+from types import SimpleNamespace
 
 import pytest
 import requests
@@ -111,6 +113,34 @@ def test_sse_stream():
         thread.join(5)
     events = [json.loads(line[6:]) for line in body.splitlines() if line.startswith("data: ")]
     assert events[1]["text"] == HANDOFF_REPLY and events[-1] == {"call_finished": True}
+
+
+class SlowAgent:
+    """Speaks a long sentence every 50 ms, like a model that is still generating."""
+    def __init__(self):
+        self.traces, self.finished = {}, []
+
+    def handle(self, call_id, text):
+        self.traces[call_id] = SimpleNamespace(done=True)
+        for _ in range(10):
+            time.sleep(0.05)
+            yield {"type": "say", "text": "word " * 2000}
+        self.finished.append(call_id)
+
+
+def test_a_caller_who_hangs_up_does_not_block_the_next_one():
+    from p10_clinicbrain.server import HOST, create_app, start_in_thread
+    agent = SlowAgent()
+    server, thread = start_in_thread(create_app(agent), 8018)
+    url = f"http://{HOST}:8018/chat"
+    try:
+        with requests.post(url, json={"call_id": "a", "text": "hi"}, stream=True, timeout=5) as reply:
+            next(reply.iter_lines())                       # hear the first line, then hang up
+        assert requests.post(url, json={"call_id": "b", "text": "hi"}, timeout=5).status_code == 200
+    finally:
+        server.should_exit = True
+        thread.join(5)
+    assert agent.finished == ["a", "b"]                    # the first caller's turn was still completed
 
 
 def test_no_leak():
