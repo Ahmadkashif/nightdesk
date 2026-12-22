@@ -1,0 +1,65 @@
+window held from 19:47:08, cores0-7 busy 11%
+load before start 10.8, threads 8
+trainable 540,672 of 494,573,440 weights (0.11%)
+step   1/60  loss 0.6165    108 tokens/s   0.3 min
+step   2/60  loss 0.7039    116 tokens/s   0.5 min
+step   3/60  loss 0.3718    104 tokens/s   0.8 min
+step   4/60  loss 0.3704     97 tokens/s   1.1 min
+step   5/60  loss 0.2210     95 tokens/s   1.5 min
+step   6/60  loss 0.4280     94 tokens/s   1.8 min
+step   7/60  loss 0.1998     93 tokens/s   2.1 min
+step   8/60  loss 0.3482     94 tokens/s   2.3 min
+step   9/60  loss 0.2692     94 tokens/s   2.6 min
+step  10/60  loss 0.1875     94 tokens/s   2.9 min
+step  11/60  loss 0.2011     94 tokens/s   3.2 min
+step  12/60  loss 0.1411     94 tokens/s   3.5 min
+step  13/60  loss 0.1801     94 tokens/s   3.8 min
+step  14/60  loss 0.1709     96 tokens/s   4.0 min
+step  15/60  loss 0.2453     96 tokens/s   4.3 min
+step  16/60  loss 0.1738     96 tokens/s   4.6 min
+step  17/60  loss 0.4246     95 tokens/s   4.8 min
+step  18/60  loss 0.1500     96 tokens/s   5.1 min
+step  19/60  loss 0.1218     96 tokens/s   5.3 min
+step  20/60  loss 0.1001     96 tokens/s   5.6 min
+step  21/60  loss 0.1402     98 tokens/s   5.8 min
+step  22/60  loss 0.1497     99 tokens/s   6.0 min
+step  23/60  loss 0.0608    101 tokens/s   6.2 min
+step  24/60  loss 0.0899    102 tokens/s   6.4 min
+step  25/60  loss 0.1170    104 tokens/s   6.6 min
+step  26/60  loss 0.0973    105 tokens/s   6.7 min
+step  27/60  loss 0.0871    106 tokens/s   6.9 min
+step  28/60  loss 0.0991    108 tokens/s   7.1 min
+step  29/60  loss 0.0647    109 tokens/s   7.3 min
+step  30/60  loss 0.0644    110 tokens/s   7.5 min
+step  31/60  loss 0.0909    111 tokens/s   7.6 min
+step  32/60  loss 0.1940    111 tokens/s   7.7 min
+step  33/60  loss 0.0474    112 tokens/s   7.9 min
+step  34/60  loss 0.0743    113 tokens/s   8.1 min
+step  35/60  loss 0.0371    114 tokens/s   8.3 min
+step  36/60  loss 0.0833    115 tokens/s   8.4 min
+step  37/60  loss 0.0361    115 tokens/s   8.6 min
+step  38/60  loss 0.0965    116 tokens/s   8.8 min
+step  39/60  loss 0.0687    116 tokens/s   9.0 min
+step  40/60  loss 0.0469    117 tokens/s   9.2 min
+step  41/60  loss 0.0413    118 tokens/s   9.4 min
+step  42/60  loss 0.1008    118 tokens/s   9.6 min
+step  43/60  loss 0.0931    119 tokens/s   9.7 min
+step  44/60  loss 0.0453    119 tokens/s   9.9 min
+step  45/60  loss 0.0581    120 tokens/s  10.0 min
+step  46/60  loss 0.0187    120 tokens/s  10.2 min
+step  47/60  loss 0.0743    121 tokens/s  10.4 min
+step  48/60  loss 0.0406    121 tokens/s  10.6 min
+step  49/60  loss 0.0290    121 tokens/s  10.8 min
+step  50/60  loss 0.0701    122 tokens/s  11.0 min
+step  51/60  loss 0.0426    122 tokens/s  11.2 min
+step  52/60  loss 0.0480    123 tokens/s  11.4 min
+step  53/60  loss 0.0293    123 tokens/s  11.6 min
+step  54/60  loss 0.0204    123 tokens/s  11.8 min
+step  55/60  loss 0.0219    124 tokens/s  12.0 min
+step  56/60  loss 0.0234    124 tokens/s  12.2 min
+step  57/60  loss 0.0412    124 tokens/s  12.4 min
+step  58/60  loss 0.0356    125 tokens/s  12.6 min
+step  59/60  loss 0.0604    125 tokens/s  12.8 min
+step  60/60  loss 0.0344    125 tokens/s  13.0 min
+13.0 min for 97,811 tokens, load at end 9.86
+job ended 20:00:17, cores0-7 busy 7%
