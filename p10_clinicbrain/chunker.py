@@ -9,7 +9,8 @@ from __future__ import annotations
 import re
 
 # [S23] A full stop ends a sentence only when a space follows and it is not an abbreviation.
-ABBREVIATIONS = ("a.m.", "p.m.", "dr.", "mr.", "mrs.", "ms.", "st.", "no.", "e.g.", "i.e.")
+NEVER_ENDS = ("dr.", "mr.", "mrs.", "ms.", "st.", "e.g.", "i.e.")
+MAYBE_ENDS = ("a.m.", "p.m.")                              # ends one only before a capital letter
 _BOUNDARY = re.compile(r"[.!?]+[\"')]*\s+")
 
 
@@ -24,7 +25,8 @@ class SentenceChunker:
         for match in _BOUNDARY.finditer(self.buffer):
             candidate = self.buffer[start:match.end()].strip()
             following = self.buffer[match.end():match.end() + 1]
-            if candidate.lower().endswith(ABBREVIATIONS) and not following.isupper():
+            lowered = candidate.lower()
+            if lowered.endswith(NEVER_ENDS) or (lowered.endswith(MAYBE_ENDS) and not following.isupper()):
                 continue                                   # "8 a.m. to": wait for more text
             out.append(candidate)
             start = match.end()
