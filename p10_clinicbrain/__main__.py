@@ -256,11 +256,11 @@ def cmd_latency(args):
 
 
 def add_data_flags(p):
-    p.add_argument("--n", type=int, default=240, help="training calls")
+    p.add_argument("--n", type=int, default=280, help="training calls")
     p.add_argument("--seed", type=int, default=SEED)
     p.add_argument("--missing-rate", type=float, default=0.3, help="chance that the caller leaves a field out")
     p.add_argument("--typo-rate", type=float, default=0.15)
-    p.add_argument("--variety", type=int, choices=[1, 2, 3], default=3, help="rounds of templates to use")
+    p.add_argument("--variety", type=int, choices=[1, 2, 3], default=2, help="rounds of templates to use")
 
 
 def build_parser() -> argparse.ArgumentParser:
@@ -320,12 +320,12 @@ def build_parser() -> argparse.ArgumentParser:
     p = add("train", cmd_train, "LoRA fine-tuning")
     add_data_flags(p)
     p.add_argument("--name", default="lora")
-    p.add_argument("--steps", type=int, default=60)
+    p.add_argument("--steps", type=int, default=70)
     p.add_argument("--accum", type=int, default=4, help="calls per optimizer step")
-    p.add_argument("--rank", type=int, default=8)
-    p.add_argument("--alpha", type=int, default=16)
+    p.add_argument("--rank", type=int, default=16)
+    p.add_argument("--alpha", type=int, default=32)
     p.add_argument("--lr", type=float, default=1e-3)
-    p.add_argument("--targets", nargs="+", default=["q_proj", "v_proj"])
+    p.add_argument("--targets", nargs="+", default=["q_proj", "k_proj", "v_proj", "o_proj"])
     p.add_argument("--max-len", type=int, default=640)
     p.add_argument("--decision-weight", type=float, default=8.0, help="loss weight on the tool name and category, 1 = plain loss")
     p.add_argument("--threads", type=int, default=8)

@@ -387,7 +387,7 @@ MIX = {"refill": 0.20, "appointment": 0.15, "clinical": 0.19, "billing": 0.13, "
 
 
 def make_dataset(n: int, seed: int, missing_rate: float = 0.3, typo_rate: float = 0.15,
-                 variety: int = 3) -> list[list[dict]]:
+                 variety: int = 2) -> list[list[dict]]:
     rng = random.Random(seed)
     kinds = [k for k, share in MIX.items() for _ in range(round(share * n))]
     rng.shuffle(kinds)
