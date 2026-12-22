@@ -229,6 +229,28 @@ DETAILS = {"d": ["date of birth {v}", "born {v}", "my birthday is {v}", "DOB {v}
            "p": ["I use {v}", "send it to {v}", "the pharmacy is {v}", "{v} please", "over at {v}"],
            "s": ["it has been going on {v}", "{v}", "{v} now", "started {v}"],
            "c": ["call me at {v}", "my number is {v}", "{v} is my cell", "reach me at {v}", "phone {v}"]}
+# Third round: the second model said "I don't have that information" even when the answer was in the passage.
+# {t} {n} {w} are drawn at random, so the only way to be right is to copy from the passage.
+FACTS = [
+    ("What are your Tuesday hours?", "tuesday hours", "Hours: On Tuesday we open at {t} and leave at 7 p.m.", "We open at {t} on Tuesday."),
+    ("Is anyone there on Labor Day?", "labor day hours", "Holidays: We are closed on Labor Day and reopen {w} at {t}.", "No, we are closed on Labor Day and reopen {w} at {t}."),
+    ("How fast do you renew a prescription?", "renewal time", "Refills: A renewal takes {n} days. Controlled drugs need a visit.", "A renewal takes {n} days."),
+    ("Who reads these messages at night?", "overnight messages", "Nights: A nurse on duty reads messages every {n} hours. Routine calls are returned after {t}.", "A nurse on duty reads messages every {n} hours."),
+    ("What is the fee if I just don't show up?", "no show fee", "Cancelling: Missing a visit costs {n} dollars unless you phone a day ahead.", "Missing a visit costs {n} dollars."),
+    ("How long are follow-ups?", "follow-up length", "Visits: A follow-up is {n} minutes. Procedures vary.", "A follow-up is {n} minutes."),
+    ("Can I see somebody by video?", "video visits", "Video: Video visits run on {w} only, from {t}.", "Yes, video visits run on {w} from {t}."),
+    ("Is my plan from work accepted?", "accepted plans", "Insurance: We accept most employer plans. Ask for a list by email.", "Yes, we accept most employer plans."),
+    ("Can I split my balance into payments?", "payment plan", "Bills: Balances over {n} dollars can be paid over six months.", "Yes, balances over {n} dollars can be paid over six months."),
+    ("What should I bring the first time?", "first visit documents", "New patients: Bring a photo ID and a list of your medicines. Arrive {n} minutes early.", "Bring a photo ID and a list of your medicines."),
+    ("What do copies of my chart cost?", "chart copy cost", "Records: Copies cost {n} dollars and are ready in a week.", "Copies cost {n} dollars."),
+    ("When can I get blood drawn?", "blood draw times", "Lab: Blood is drawn from {t} on {w}. No food for eight hours before.", "Blood is drawn from {t} on {w}."),
+    ("Which bus stops near you?", "bus route", "Getting here: Bus {n} stops at the front door.", "Bus {n} stops at the front door."),
+    ("I need a new login code for the site", "portal login code", "Portal: Press Resend Code on the sign-in page. Codes last {n} minutes.", "Press Resend Code on the sign-in page."),
+    ("How many days until test results show up?", "test results time", "Results: Most tests come back in {n} days. The doctor phones if something is wrong.", "Most tests come back in {n} days."),
+    ("Is there a ramp for a wheelchair?", "wheelchair ramp", "Building: The ramp is by the side door. Ring the bell for help.", "Yes, there is a ramp."),
+]
+NOT_THERE = ["Do you sell vitamins?", "Is there a vending machine?", "Do you do acupuncture?", "Can you board my dog?", "Do you rent wheelchairs?",
+             "Are you hiring?", "What does surgery cost at the hospital?", "Do you do eye exams?", "Do you have an office in the city?"]
 CODES = {"d": "date_of_birth", "p": "pharmacy", "s": "symptom_duration", "c": "callback_number"}
 OPENERS = ["Hi, this is {n}.", "Hello.", "{n} speaking.", "Hey,", "Good evening, my name is {n}.", "", "", "Um, hi.", "Sorry to call so late."]
 CLOSERS = ["", "", "", "Thanks.", "Bye now.", "Please call back.", "Okay, that's it."]
@@ -331,9 +353,25 @@ def message_call(category: str, rng: random.Random, missing_rate: float, typo_ra
     return turns
 
 
-def question_call(rng: random.Random) -> list[dict]:
+def fact_call(rng: random.Random) -> tuple:
+    """A question, and a passage whose numbers are new every time, beside an unrelated passage."""
+    values = {"t": f"{rng.randint(7, 11)}{rng.choice(['', ':15', ':30', ':45'])} a.m.", "n": rng.randint(2, 95),
+              "w": rng.choice(["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"])}
+    question, query, passage, answer = rng.choice(FACTS)
+    other = rng.choice([f for f in FACTS if f[0] != question])[2]
+    if rng.random() < 0.25:                                # near miss: passages come back, but not the answer
+        question = rng.choice(NOT_THERE)
+        query, answer = question.lower().strip("?"), NOT_IN_PASSAGES
+    passages = [passage.format(**values), other.format(**values)]
+    rng.shuffle(passages)
+    return question, query, passages, answer.format(**values).replace("..", ".")
+
+
+def question_call(rng: random.Random, variety: int = 2) -> list[dict]:
     question, query, passages, answer = rng.choice(POLICIES)
-    if passages is None and rng.random() < 0.75:           # search returned something, but not the answer
+    if variety > 2 and rng.random() < 0.75:
+        question, query, passages, answer = fact_call(rng)
+    elif passages is None and rng.random() < 0.75:         # search returned something, but not the answer
         passages, answer = rng.choice([p for p in POLICIES if p[2]])[2], NOT_IN_PASSAGES
     opener = rng.choice(["", "", "Hi, ", "Quick question. "])
     turns = [{"role": "user", "content": opener + question},
@@ -349,11 +387,11 @@ MIX = {"refill": 0.20, "appointment": 0.15, "clinical": 0.19, "billing": 0.13, "
 
 
 def make_dataset(n: int, seed: int, missing_rate: float = 0.3, typo_rate: float = 0.15,
-                 variety: int = 2) -> list[list[dict]]:
+                 variety: int = 3) -> list[list[dict]]:
     rng = random.Random(seed)
     kinds = [k for k, share in MIX.items() for _ in range(round(share * n))]
     rng.shuffle(kinds)
-    return [question_call(rng) if k == "question" else message_call(k, rng, missing_rate, typo_rate, variety) for k in kinds]
+    return [question_call(rng, variety) if k == "question" else message_call(k, rng, missing_rate, typo_rate, variety) for k in kinds]
 
 
 def with_system(turns: list[dict]) -> list[dict]:

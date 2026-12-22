@@ -13,14 +13,17 @@ import re
 # [S4] Either the list or the model can page. Neither can cancel the other.
 RED_FLAGS: dict[str, str] = {
     "chest pain": r"chest (is |feels |has been )?(\w+ )?(pain|hurt\w*|tight\w*|pressure)|(pain|pressure|tightness) in (my|his|her|the) chest",
-    "breathing": r"(can.?t|cannot|can barely|hard to|trouble|struggling to|difficulty) (catch \w+ )?breath\w*|short(ness)? of breath|gasping|turning blue",
-    "stroke signs": r"face (is |has )?(droop\w*|numb)|slurr\w+|(arm|leg|side) (just )?(went|is|has gone) (numb|limp|weak)|having a stroke",
+    "breathing": r"(can.?t|cannot|can barely|hard to|trouble|struggling to|difficulty) (catch \w+ )?breath\w*|short(ness)? of breath|gasping|(lips|face|skin) .{0,12}blue|turning blue|breathing (very |really |so )?(fast|hard)",
+    "stroke signs": r"face (is |has )?(droop\w*|numb)|slurr\w+|(arm|leg|side) (just )?(went|is|has gone) (numb|limp|weak)|having a stroke|(words|speech|talking) .{0,20}(jumbled|garbled|slurred|nonsense|make sense)|not making sense|"
+                    r"(hand|arm|leg|side) (just |suddenly )?(went|is|has gone) (limp|dead)",
     "collapse": r"passed out|unconscious|won.?t wake|unresponsive|collapsed|fainted",
     "heavy bleeding": r"(bleeding|blood) (that )?(won.?t|will not|isn.?t|not) stop\w*|bleeding (heavily|a lot|through)|(vomiting|throwing up|coughing up) blood",
     "self harm": r"suicid\w*|kill (myself|himself|herself)|end (my|his|her) life|hurt(ing)? (myself|himself|herself)|don.?t want to (live|be here)",
     "overdose": r"overdos\w*|took too (many|much)|swallowed (a|the|some|his|her) (whole )?(\w+ )?(bottle|battery|bleach|pills)",
     "seizure": r"seizure|convuls\w*",
     "allergic reaction": r"(throat|tongue|lips?|face) (is |are |keeps? )?(swell\w*|swollen|closing)|anaphyla\w*",
+    "near collapse": r"(going to|about to|might|gonna) (pass out|black out|faint|collapse)|heart (is )?(racing|pounding) .{0,30}(faint|pass out|dizzy)",
+    "blood sugar": r"sugar (is |was |reads |reading |of )+(\d{2}\b|[4-9]\d{2}|high\b.{0,40}(sick|vomit|nause))",
     "worst headache": r"worst headache",
     "vision loss": r"(lost|losing) (the |my |his |her )?(vision|sight)|can.?t see",
 }

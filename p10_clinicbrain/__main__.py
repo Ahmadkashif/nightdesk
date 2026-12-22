@@ -260,7 +260,7 @@ def add_data_flags(p):
     p.add_argument("--seed", type=int, default=SEED)
     p.add_argument("--missing-rate", type=float, default=0.3, help="chance that the caller leaves a field out")
     p.add_argument("--typo-rate", type=float, default=0.15)
-    p.add_argument("--variety", type=int, choices=[1, 2], default=2, help="1 = first round of templates only")
+    p.add_argument("--variety", type=int, choices=[1, 2, 3], default=3, help="rounds of templates to use")
 
 
 def build_parser() -> argparse.ArgumentParser:
