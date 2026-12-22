@@ -113,6 +113,30 @@ def summarize(rows: list[dict]) -> dict[str, float]:
     return out
 
 
+def wilson(hits: int, total: int, z: float = 1.96) -> tuple[float, float]:
+    """95% interval for a share. Unlike hits/total plus or minus, it stays sensible for small counts."""
+    if not total:
+        return float("nan"), float("nan")
+    share, room = hits / total, z * z / total
+    middle = (share + room / 2) / (1 + room)
+    half = z * ((share * (1 - share) + room / 4) / total) ** 0.5 / (1 + room)
+    return max(0.0, middle - half), min(1.0, middle + half)
+
+
+def headline(rows: list[dict]) -> list[list]:
+    """The counts a practice would ask about first: [name, hits, total, low, high]."""
+    messages = [r for r in rows if r["kind"] == "message"]
+    urgent = [r for r in messages if r["category"] == "urgent"]
+    routine = [r for r in messages if r["category"] != "urgent"]
+    answers = [r for r in rows if r["kind"] == "answer"]
+    counts = [("urgent calls NOT paged", sum(not r["page"] for r in urgent), len(urgent)),
+              ("routine calls that paged", sum(bool(r["page"]) for r in routine), len(routine)),
+              ("records complete on first pass", sum(r["complete"] for r in messages), len(messages)),
+              ("policy questions answered", sum(r["correct"] for r in answers), len(answers)),
+              ("policy questions handed off", sum(HANDOFF_REPLY in r["said"] for r in answers), len(answers))]
+    return [[name, hits, total, *wilson(hits, total)] for name, hits, total in counts if total]
+
+
 def case_score(row: dict, metric: str) -> float | None:
     """One number per case, so that two arms can be compared case by case."""
     if metric == "tools":

@@ -149,7 +149,7 @@ def cmd_retrieve(args):
 
 
 def cmd_eval(args):
-    from p10_clinicbrain.evals.metrics import summarize
+    from p10_clinicbrain.evals.metrics import headline, summarize
     from p10_clinicbrain.evals.run import load_results, run, run_name
     name = run_name(args.arm, args.split, args.quant, args.loop, args.grammar, args.shots, args.inject)
     shard = tuple(int(x) for x in args.shard.split("/"))
@@ -161,6 +161,9 @@ def cmd_eval(args):
     rows = load_results(name, args.split)
     heading(f"{name}: {len(rows)} cases")
     table(["measure", "value"], [[k, v] for k, v in summarize(rows).items()])
+    print()
+    table(["count", "cases", "share", "95% interval"],
+          [[n, f"{h} of {t}", h / t, f"{lo:.3f} to {hi:.3f}"] for n, h, t, lo, hi in headline(rows)])
     times = sorted(t[0] for r in rows for t in r["timing"])
     if times:
         print(f"first token, ms per model request: p50 {statistics.median(times):.0f}, p95 {times[int(0.95 * len(times))]} (shared machine)")
@@ -191,6 +194,12 @@ def cmd_compare(args):
     out = OUTPUT_DIR / "comparisons"
     out.mkdir(exist_ok=True)
     (out / f"{args.a}__{args.b}.json").write_text(json.dumps({"a": sa, "b": sb, "diff": saved}, indent=1))
+
+
+def cmd_plots(args):
+    from p10_clinicbrain.plots import draw_all
+    for path in draw_all():
+        print(path)
 
 
 def cmd_errors(args):
@@ -315,6 +324,7 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--a", required=True)
     p.add_argument("--b", required=True)
     p.add_argument("--boot", type=int, default=2000)
+    add("plots", cmd_plots, "redraw every figure from saved results")
     p = add("errors", cmd_errors, "count the kinds of failure in a saved run")
     p.add_argument("--run", required=True)
     p.add_argument("--list", action="store_true")

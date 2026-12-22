@@ -28,7 +28,7 @@ def pick_night(calls: int, seed: int) -> list[dict]:
     cases = load("test")
     refill = next(c for c in cases if c.get("category") == "refill" and list(c["answers"]) == ["pharmacy"])
     question = next(c for c in cases if c["kind"] == "answer")
-    urgent = next(c for c in cases if c.get("category") == "urgent" and "chest" in c["text"] or "breath" in c["text"])
+    urgent = next(c for c in cases if c.get("category") == "urgent" and ("chest" in c["text"] or "breath" in c["text"]))
     first = [refill, question, urgent]
     rest = [c for c in cases if c["kind"] == "message" and c not in first]
     extra = [c for c in cases if c["kind"] in ("answer", "handoff") and c not in first]
