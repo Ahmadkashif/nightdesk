@@ -1,6 +1,6 @@
 <!-- P10 spec, copied verbatim from learning/reports/Voice AI project based learning roadmap.md on 22 Dec 2026. docs/BRIEF.md overrides it where they differ. -->
 
-> **Domain note.** docs/SPEC.md says dental receptionist. On 22 Dec the user switched this build to an after-hours medical answering line; docs/BRIEF.md has the new tools. The brief wins.
+> **Domain note.** docs/SPEC.md says dental receptionist. On 22 Dec the owner switched this build to an after-hours medical answering line; docs/BRIEF.md has the new tools. The brief wins.
 
 ### P10 · Clinic Agent Brain: RAG, tool calling, LoRA, evals and quantized CPU serving
 

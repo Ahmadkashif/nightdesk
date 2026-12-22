@@ -1,14 +1,14 @@
 # Customer brief: P10 Clinic Agent Brain (Nightdesk)
 
-From `learning/research_notes/project-customer-briefs.md`, written 22 Dec 2026 around the user's pick. Page: https://claude.ai/artifact/QxpTtjo35z6ZncwyL9KsLu
+Written 22 Dec 2026. The customer problem was picked from a research vault of real-world problems; this brief aims the build at it.
 
 **Scope:** Domain changed, decided 22 Dec
 
 **Customer:** Medical practices that use after-hours answering services, and the services themselves
 
-**Their pain:** "Every overnight message lands at 8 a.m. as one list, and the front desk spends the first hour re-keying and calling back."
+**The problem, as the customer would put it** (a paraphrase from research notes, not a quote from a real person): "Every overnight message lands at 8 a.m. as one list, and the front desk spends the first hour re-keying and calling back."
 
-**Evidence:** Sourced industry. Vault entry `niches/answering-services/medical-after-hours/fix.md` in `~/Desktop/code/problem-discovery-index/problem-index/`.
+**Evidence:** Sourced industry. Research vault entry `niches/answering-services/medical-after-hours/fix.md`.
 
 ## What changes in the build
 
@@ -29,7 +29,7 @@ The share of records complete on the first pass (no callback needed), category a
 
 > The expensive part isn't the overnight call, it's the morning callback, so I measure the records that need no callback.
 
-## Before saying it in public
+## Limits and guardrails
 
 - Synthetic messages only, with no real patient data.
 - The agent routes and records; it never gives clinical advice. Urgent detection leans toward paging.
