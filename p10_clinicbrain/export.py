@@ -2,8 +2,9 @@
 
 What it is: merge the LoRA adapter into the base model, convert to GGUF with
 llama.cpp's own script, then quantize with the llama.cpp library.
-Why it exists: f16 stores each weight in 16 bits. Q4_K_M uses about 4 to 5,
-in blocks that share a scale. Less memory to read means more tokens a second.
+Why it exists: f16 stores each weight in 16 bits. Q4_K_M aims for
+about 4 to 5, in blocks that share a scale. This model lands near 6.4, because
+its 896-wide layers do not fit the 256-wide blocks and fall back to a larger format. Less memory to read means more tokens a second.
 """
 from __future__ import annotations
 
