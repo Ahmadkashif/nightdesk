@@ -1,51 +1,13 @@
-cores0-7 busy 62%
-policy question: 4130 4918 5148 5298 5601 5338 4406 3745 3734 4276 3934 6742 ms, load 13.74
-Traceback (most recent call last):
-  File "/home/bizzroids/Desktop/code/personal-tech-positioning/learning/voicelab/.venv/lib/python3.12/site-packages/urllib3/response.py", line 929, in _error_catcher
-    yield
-  File "/home/bizzroids/Desktop/code/personal-tech-positioning/learning/voicelab/.venv/lib/python3.12/site-packages/urllib3/response.py", line 1459, in read_chunked
-    self._update_chunk_length()
-  File "/home/bizzroids/Desktop/code/personal-tech-positioning/learning/voicelab/.venv/lib/python3.12/site-packages/urllib3/response.py", line 1367, in _update_chunk_length
-    line = self._fp.fp.readline(_MAX_CHUNK_LINE_LENGTH + 1)  # type: ignore[union-attr]
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/usr/lib/python3.12/socket.py", line 707, in readinto
-    return self._sock.recv_into(b)
-           ^^^^^^^^^^^^^^^^^^^^^^^
-TimeoutError: timed out
+cores0-7 busy 66%
+policy question: 5023 4953 4329 4712 4431 3905 3992 4183 4633 5266 3247 6222 ms, load 15.95
+routine message: 6751 7287 6246 8699 8851 9 13617 15024 16479 8120 11012 14207 ms, load 16.89
+red-flag message: 11 5 5 7 5 5 3 4 4 8 6 4 ms, load 14.14
 
-The above exception was the direct cause of the following exception:
-
-Traceback (most recent call last):
-  File "/home/bizzroids/Desktop/code/personal-tech-positioning/learning/voicelab/.venv/lib/python3.12/site-packages/requests/models.py", line 937, in generate
-    yield from self.raw.stream(chunk_size, decode_content=True)
-  File "/home/bizzroids/Desktop/code/personal-tech-positioning/learning/voicelab/.venv/lib/python3.12/site-packages/urllib3/response.py", line 1284, in stream
-    yield from self.read_chunked(amt, decode_content=decode_content)
-  File "/home/bizzroids/Desktop/code/personal-tech-positioning/learning/voicelab/.venv/lib/python3.12/site-packages/urllib3/response.py", line 1436, in read_chunked
-    with self._error_catcher():
-  File "/usr/lib/python3.12/contextlib.py", line 158, in __exit__
-    self.gen.throw(value)
-  File "/home/bizzroids/Desktop/code/personal-tech-positioning/learning/voicelab/.venv/lib/python3.12/site-packages/urllib3/response.py", line 934, in _error_catcher
-    raise ReadTimeoutError(self._pool, None, "Read timed out.") from e  # type: ignore[arg-type]
-    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-urllib3.exceptions.ReadTimeoutError: HTTPConnectionPool(host='127.0.0.1', port=8011): Read timed out.
-
-During handling of the above exception, another exception occurred:
-
-Traceback (most recent call last):
-  File "<frozen runpy>", line 198, in _run_module_as_main
-  File "<frozen runpy>", line 88, in _run_code
-  File "/home/bizzroids/Desktop/code/personal-tech-positioning/learning/projects/p10-nightdesk/p10_clinicbrain/__main__.py", line 369, in <module>
-    arguments.function(arguments)
-  File "/home/bizzroids/Desktop/code/personal-tech-positioning/learning/projects/p10-nightdesk/p10_clinicbrain/__main__.py", line 265, in cmd_latency
-    measure(policy, searcher, args.loop, args.n, args.budget_ms, args.port, label(args))
-  File "/home/bizzroids/Desktop/code/personal-tech-positioning/learning/projects/p10-nightdesk/p10_clinicbrain/latency.py", line 47, in measure
-    times = [first_sentence_ms(url, f"{name[:3]}-{i}", c["text"]) for i, c in enumerate(cases[:n])]
-             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/bizzroids/Desktop/code/personal-tech-positioning/learning/projects/p10-nightdesk/p10_clinicbrain/latency.py", line 26, in first_sentence_ms
-    for line in reply.iter_lines():
-  File "/home/bizzroids/Desktop/code/personal-tech-positioning/learning/voicelab/.venv/lib/python3.12/site-packages/requests/models.py", line 1008, in iter_lines
-    for chunk in self.iter_content(
-  File "/home/bizzroids/Desktop/code/personal-tech-positioning/learning/voicelab/.venv/lib/python3.12/site-packages/requests/models.py", line 943, in generate
-    raise ConnectionError(e)
-requests.exceptions.ConnectionError: HTTPConnectionPool(host='127.0.0.1', port=8011): Read timed out.
-cores0-7 busy 56%
+== Request sent to first full sentence received. lora q4, model loop, grammar off. Load 11.58, 8 logical CPUs that share physical cores with other work (label corrected after the run) ==
+caller turn       calls  p50 ms  p95 ms  p50 within 1000 ms
+----------------  -----  ------  ------  ------------------
+policy question   12     4532    6222    NO
+routine message   12     8775    16479   NO
+red-flag message  12     5       11      yes
+inside those turns: first token p50 267 ms, p95 942 ms; 10 tokens/s
+cores0-7 busy 35%

@@ -15,6 +15,9 @@ def table(headers: list[str], rows: list[list]) -> None:
             print("  ".join("-" * w for w in widths))
 
 
+SHARED = "8 logical CPUs that share physical cores with other work"
+
+
 def load_average() -> float:
     with open("/proc/loadavg") as handle:
         return float(handle.read().split()[0])

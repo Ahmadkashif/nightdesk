@@ -14,7 +14,7 @@ import requests
 
 from p10_clinicbrain import OUTPUT_DIR
 from p10_clinicbrain.agent import Agent
-from p10_clinicbrain.console import heading, load_average, table
+from p10_clinicbrain.console import SHARED, heading, load_average, table
 from p10_clinicbrain.evals.build_cases import load
 from p10_clinicbrain.server import HOST, create_app, start_in_thread
 from p10_clinicbrain.tools import ToolBox
@@ -54,7 +54,7 @@ def measure(policy, searcher, loop: str, n: int, budget_ms: int, port: int, labe
     ttft = [g.ttft_ms for g in policy.log]
     server.should_exit = True
     thread.join(5)
-    heading(f"Request sent to first full sentence received. {label}. Load {load_before}, shared machine")
+    heading(f"Request sent to first full sentence received. {label}. Load {load_before}, {SHARED}")
     table(["caller turn", "calls", "p50 ms", "p95 ms", f"p50 within {budget_ms} ms"], rows)
     print(f"inside those turns: first token p50 {statistics.median(ttft):.0f} ms, p95 {p95(ttft):.0f} ms; {statistics.median(tokens):.0f} tokens/s")
     (OUTPUT_DIR / "latency.json").write_text(json.dumps({"budget_ms": budget_ms, "load": load_before, "label": label, "groups": saved,

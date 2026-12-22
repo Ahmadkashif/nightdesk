@@ -1,6 +1,6 @@
 cores0-7 busy 42%
 
-== lora, median of 5, load 18.18, shared machine ==
+== lora, median of 5, load 18.18, 8 logical CPUs that share physical cores with other work (label corrected after the run) ==
 weights  MB   threads  prompt cache  first token ms  tokens/s
 -------  ---  -------  ------------  --------------  --------
 q4       398  4        on            48              22.700
