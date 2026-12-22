@@ -4,6 +4,7 @@ import json
 import pytest
 import requests
 
+from p10_clinicbrain import EMBEDDER_DIR
 from p10_clinicbrain.agent import Agent, run_call
 from p10_clinicbrain.caller import ScriptedCaller
 from p10_clinicbrain.chunker import SentenceChunker
@@ -113,6 +114,14 @@ def test_sse_stream():
 
 
 def test_no_leak():
-    from p10_clinicbrain.datagen import make_dataset, shared_ngrams
+    from p10_clinicbrain.datagen import closest_in_meaning, make_dataset, shared_ngrams
+    from p10_clinicbrain.evals.build_cases import core_texts
     ours = [t["content"] for d in make_dataset(280, 7) for t in d if t["role"] == "user"]
     assert shared_ngrams(ours, [c["text"] for s in ("dev", "test") for c in load(s)], 6) == []
+    if EMBEDDER_DIR.exists():
+        assert closest_in_meaning(core_texts())[0][0] <= 0.60
+
+
+def test_plain_text_instead_of_a_tool_call_is_scored_not_fatal():
+    row = play(CASE, Canned("Sure, I can help with that."), None, "model", 2, None)
+    assert row["valid"] == 0 and not row["complete"]

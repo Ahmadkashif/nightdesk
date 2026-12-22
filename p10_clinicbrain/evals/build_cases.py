@@ -67,6 +67,11 @@ def lines(name: str) -> list[str]:
     return [l for l in (CASES_DIR / name).read_text().splitlines() if l.strip() and not l.startswith("#")]
 
 
+def core_texts() -> list[str]:
+    """Messages without their dates, numbers and pharmacies, for the paraphrase check."""
+    return [" ".join(re.sub(r"\{[dpsc]:[^}]*\}", "", l.split("|", 1)[1]).split()) for l in lines("messages.txt")]
+
+
 def build() -> dict[str, list[dict]]:
     rng = random.Random(SEED)
     messages = [parse_message(l, i, rng) for i, l in enumerate(lines("messages.txt"))]

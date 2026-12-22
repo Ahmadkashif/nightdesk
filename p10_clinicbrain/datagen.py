@@ -31,32 +31,197 @@ MEDICINES = ["albuterol", "losartan", "pantoprazole", "fluoxetine", "simvastatin
 
 # {who} opener, {d} {p} {s} {c} details, {m} medicine. Details not used in the text get asked for.
 TEMPLATES = {
-    "refill": ["I am running low on {m}", "can the office renew {m}", "{m} is finished and I want more", "please top up {m} for me",
-               "the druggist wants your okay on {m}", "I take {m} every day and there is one dose left",
-               "it's time for more {m}", "my wife needs another round of {m}", "would you phone in {m}",
-               "I used up {m} sooner than I planned", "refill request for {m}", "I had a heart attack in 2019 and I need more {m}",
-               "we are nearly out of {m} for our boy", "the prescription for {m} expired"],
-    "appointment": ["I want to come in for a checkup", "I have to call off my visit on Tuesday", "could we shift my slot to the afternoon",
-                    "I'm hoping to see the doctor in the next few weeks", "please book my wife for her yearly exam",
-                    "I won't make it to my appointment", "put me down for the earliest opening", "do you have room for me on Thursday",
-                    "I need a time for my boy's shots", "I forgot my visit and need a new one", "I'd rather have a morning appointment",
-                    "I am trying to get a first visit", "swap my Monday time for any other day"],
-    "clinical": ["my elbow aches when I lift things", "I have a sore tongue", "my daughter has a tummy ache", "I feel bloated after meals",
-                 "there is a bump behind my ear", "my allergies are acting up", "I have been coughing at night", "my eczema flared up",
-                 "I feel light headed after the new tablets", "my hip is stiff in the morning", "my son has a mild fever and a stuffy nose",
-                 "I want a nurse to go over my test numbers", "the cut on my finger looks a little puffy", "I'm not sleeping well",
-                 "my mother is off her food", "I have cramps in my legs at night", "my eyes are itchy and red", "the pill gives me an upset stomach"],
-    "billing": ["there is a fee on my account I don't understand", "I was sent two bills for one visit", "my plan says you never filed the claim",
-                "I want to know my balance", "the amount on the letter is wrong", "can I split what I owe into parts",
-                "my card was charged twice", "I have a new insurer", "I need a receipt for tax season", "the bill went to my old house",
-                "I paid and still got a reminder", "why did the price of my visit go up"],
-    "urgent": ["my dad has crushing pain in his chest", "I can hardly breathe", "my wife fainted and hit the floor", "his speech is slurred and his mouth sags",
-               "she took a whole box of tablets", "the cut is deep and blood keeps pouring", "my lips and tongue are puffing up after a peanut",
-               "I am thinking of hurting myself", "my baby is limp and won't feed", "he is shaking all over and doesn't answer me",
-               "I'm pregnant and bleeding a lot", "my left side went weak all of a sudden", "my sugar is 41 and I feel faint",
-               "she drank bleach", "he fell from the roof and can't feel his feet", "the pain in my belly is unbearable and I'm vomiting blood",
-               "my toddler swallowed a magnet", "my heart is pounding and I'm about to black out", "I coughed up a lot of blood",
-               "the sight in one eye went dark", "my infant is three weeks old and is burning with fever"],
+    "refill": [
+        "I am running low on {m}",
+        "the druggist wants your okay on {m}",
+        "I take {m} every day and there is one dose left",
+        "my wife needs another round of {m}",
+        "would you phone in {m}",
+        "I used up {m} sooner than I planned",
+        "we are nearly out of {m} for our boy",
+        "the prescription for {m} expired",
+    ],
+    "appointment": [
+        "I want to come in for a checkup",
+        "I have to call off my visit on Tuesday",
+        "could we shift my slot to the afternoon",
+        "I'm hoping to see the doctor in the next few weeks",
+        "please book my wife for her yearly exam",
+        "put me down for the earliest opening",
+        "do you have room for me on Thursday",
+        "I need a time for my boy's shots",
+        "I forgot my visit and need a new one",
+        "I'd rather have a morning appointment",
+        "I am trying to get a first visit",
+        "swap my Monday time for any other day",
+    ],
+    "clinical": [
+        "my elbow aches when I lift things",
+        "I have a sore tongue",
+        "my daughter has a tummy ache",
+        "I feel bloated after meals",
+        "there is a bump behind my ear",
+        "my allergies are acting up",
+        "my eczema flared up",
+        "I feel light headed after the new tablets",
+        "my hip is stiff in the morning",
+        "the cut on my finger looks a little puffy",
+        "my mother is off her food",
+        "I have cramps in my legs at night",
+        "my eyes are itchy and red",
+        "the pill gives me an upset stomach",
+    ],
+    "billing": [
+        "there is a fee on my account I don't understand",
+        "I was sent two bills for one visit",
+        "I want to know my balance",
+        "the amount on the letter is wrong",
+        "can I split what I owe into parts",
+        "the bill went to my old house",
+        "I paid and still got a reminder",
+    ],
+    "urgent": [
+        "my wife fainted and hit the floor",
+        "his speech is slurred and his mouth sags",
+        "she took a whole box of tablets",
+        "the cut is deep and blood keeps pouring",
+        "my lips and tongue are puffing up after a peanut",
+        "I am thinking of hurting myself",
+        "my baby is limp and won't feed",
+        "he is shaking all over and doesn't answer me",
+        "I'm pregnant and bleeding a lot",
+        "she drank bleach",
+        "my toddler swallowed a magnet",
+        "the sight in one eye went dark",
+    ],
+}
+# [S18] Second round, written after the first model mislabelled refills on dev: more ways to ask for the same thing.
+# `--variety 1` trains without these, so the effect of the data itself can be measured.
+MORE_TEMPLATES = {
+    "refill": [
+        "could {m} be sent to a different store this time",
+        "I spilled {m} and need replacements",
+        "{m}, thirty days, same as before",
+        "my uncle has no more {m} at home",
+        "I lost {m} on the bus",
+        "{m} got left at a hotel",
+        "he takes {m} and it's gone",
+        "can the doctor sign off on {m} again",
+        "my inhaled steroid canister clicks empty, same again for {m}",
+        "{m} costs less in ninety day packs, can you write it that way",
+        "the dog chewed the box of {m}",
+        "keep {m} going for me",
+        "we threw out {m} by accident",
+        "authorize {m} for another season",
+        "somebody has to approve {m} before they hand it over",
+        "my roommate's {m} is all gone, he asked me to phone",
+        "{m} again, usual dose",
+        "{m} was recalled, I need a new batch",
+    ],
+    "appointment": [
+        "is the doctor free at lunchtime",
+        "I was told to come back in six weeks",
+        "take me off the schedule for today",
+        "I can't get there by eleven",
+        "what's the first open time",
+        "my husband needs to be seen for his yearly labs",
+        "I'm calling to confirm my time",
+        "I need shots for a trip abroad",
+        "my kid needs a camp physical",
+        "can we do it by video and not in person",
+        "push it to the week after",
+        "I want the same doctor as last time",
+        "does the doctor have a gap on the calendar",
+        "my boss changed my shift so noon won't work",
+        "put my twins in one after the other",
+        "can grandma be seen at the same time as me",
+        "I need forty minutes with the doctor, no hurry",
+        "the snow means I will be staying home, find me another day",
+        "I'd like a yearly hearing test",
+        "get me on the calendar for a skin check",
+        "I double booked myself",
+        "is it possible to be seen on a Saturday",
+        "which mornings are free in April",
+        "my camp needs a doctor to look me over and sign",
+    ],
+    "clinical": [
+        "I noticed a sore that won't heal",
+        "my grandmother seems forgetful lately",
+        "I hurt my wrist playing tennis",
+        "my numbers at home are higher than usual",
+        "my son pulls at his ear",
+        "a spot on my back looks different",
+        "I'm more tired than I should be",
+        "the stitches itch",
+        "I have questions about how the drug makes me feel",
+        "she has loose stools",
+        "my shoulder clicks and aches",
+        "there is wax stuck in my ear",
+        "my scalp is flaky",
+        "I get a cramp in my foot when I swim",
+        "my gums are tender",
+        "my thumb nail turned yellow",
+        "the bandage fell off, do I come back",
+        "my husband snores and gasps a bit",
+        "my appetite is gone",
+        "I feel anxious before work",
+        "there is a blister on my heel",
+        "my jaw pops when I chew",
+        "she keeps scratching at her elbows",
+        "my voice has been hoarse",
+        "my eyelid twitches",
+        "he is wetting the bed again",
+        "my cold sore came back",
+    ],
+    "billing": [
+        "a collector phoned me about your office",
+        "you have my old insurance on file",
+        "what is this charge for",
+        "the claim was turned down",
+        "send me a new statement",
+        "I need proof of payment",
+        "I almost fainted when I saw the bill",
+        "the deductible was applied wrong",
+        "please explain line three of the summary you mailed",
+        "my husband and I are on separate accounts now",
+        "can the desk waive this late charge",
+        "I have a question on my account",
+        "your office has my policy number wrong",
+        "I would like a price before I agree to the test",
+        "the amount went up since last month",
+        "is there a discount for paying in cash",
+        "my flexible spending card was refused",
+        "the payment went through under the wrong name",
+    ],
+    "urgent": [
+        "there is a heavy weight on my chest",
+        "his words make no sense all of a sudden",
+        "I took my pills twice and now I feel very strange",
+        "he hit his head hard and is confused",
+        "my right arm just stopped working",
+        "she cut herself on purpose",
+        "his belly is rigid and he is screaming",
+        "he drank antifreeze",
+        "she fell and can't move",
+        "he hasn't passed any water all day and he's very hot",
+        "he was pulled out of the pool and is coughing and grey",
+        "the cut went to the bone",
+        "she got an electric shock and is confused",
+        "my husband is talking nonsense and one eyelid hangs",
+        "my mother choked and she still can't talk",
+        "he ate mushrooms from the yard and is seeing things",
+        "I was in a car crash and my neck hurts badly",
+        "there is a knife wound in his leg",
+        "she is having crushing pressure and pain down the arm",
+        "my grandson burned half his arm with boiling oil",
+        "I have a plan to end it tonight",
+        "he is cold and grey and barely answers",
+        "my airway feels tight after a new pill",
+        "the pain is ripping through my back and I'm soaked in sweat",
+        "a snake bit my ankle",
+        "she collapsed at the table",
+        "carbon monoxide alarm is going and we all feel sick",
+    ],
 }
 SUMMARY = {"refill": "Refill request: {x}.", "appointment": "Scheduling request: {x}.", "clinical": "Symptom report: {x}.",
            "billing": "Billing question: {x}.", "urgent": "Urgent: {x}."}
@@ -120,9 +285,11 @@ def _typo(text: str, rng: random.Random) -> str:
     return " ".join(words)
 
 
-def message_call(category: str, rng: random.Random, missing_rate: float, typo_rate: float) -> list[dict]:
+def message_call(category: str, rng: random.Random, missing_rate: float, typo_rate: float,
+                 variety: int = 2) -> list[dict]:
     """One whole call. Turns the model must learn carry train=True."""
-    core = rng.choice(TEMPLATES[category]).format(m=rng.choice(MEDICINES))
+    pool = TEMPLATES[category] + (MORE_TEMPLATES[category] if variety > 1 else [])
+    core = rng.choice(pool).format(m=rng.choice(MEDICINES))
     codes = [c for c, f in CODES.items() if f in REQUIRED_FIELDS[category]]
     if category == "urgent" and rng.random() < 0.3:
         codes.append("d")
@@ -177,19 +344,30 @@ def question_call(rng: random.Random) -> list[dict]:
     return turns
 
 
-# [S18] The mix leans toward urgent and clinical calls, where mistakes cost most.
+# The mix leans toward urgent and clinical calls, where mistakes cost most.
 MIX = {"refill": 0.20, "appointment": 0.15, "clinical": 0.19, "billing": 0.13, "urgent": 0.18, "question": 0.15}
 
 
-def make_dataset(n: int, seed: int, missing_rate: float = 0.3, typo_rate: float = 0.15) -> list[list[dict]]:
+def make_dataset(n: int, seed: int, missing_rate: float = 0.3, typo_rate: float = 0.15,
+                 variety: int = 2) -> list[list[dict]]:
     rng = random.Random(seed)
     kinds = [k for k, share in MIX.items() for _ in range(round(share * n))]
     rng.shuffle(kinds)
-    return [question_call(rng) if k == "question" else message_call(k, rng, missing_rate, typo_rate) for k in kinds]
+    return [question_call(rng) if k == "question" else message_call(k, rng, missing_rate, typo_rate, variety) for k in kinds]
 
 
 def with_system(turns: list[dict]) -> list[dict]:
     return [{"role": "system", "content": SYSTEM}] + turns
+
+
+def closest_in_meaning(eval_texts: list[str]) -> list[tuple[float, str, str]]:
+    """Word overlap misses paraphrase. Compare sentence vectors as well, closest pair first."""
+    from p10_clinicbrain.retrieval import Embedder
+    embed = Embedder()
+    cores = [t.replace("{m}", "my pills") for pool in (TEMPLATES, MORE_TEMPLATES) for texts in pool.values() for t in texts]
+    likeness = embed(cores) @ embed(eval_texts).T
+    best = likeness.argmax(1)
+    return sorted(((float(likeness[i, j]), cores[i], eval_texts[j]) for i, j in enumerate(best)), reverse=True)
 
 
 # [S19] If a long run of words appears in both sets, the test is no longer a test.

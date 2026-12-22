@@ -49,9 +49,9 @@ def score_message(case: dict, trace, box) -> dict:
     needed = REQUIRED_FIELDS[case["category"]]
     fields = record["fields"] if record else {}
     ok = {f: same_value(f, fields.get(f), case["truth"][f]) if f in case["truth"] else False for f in needed}
-    model_category = next((s["args"]["category"] for s in steps if s.get("tool") == "classify_message" and s["ok"]), None)
+    model_category = next((s["args"]["category"] for s in steps if s.get("tool") == "classify_message" and s.get("ok")), None)
     return {"category_got": model_category, "category_ok": model_category == case["category"],
-            "tool_right": sum(right), "tool_steps": len(right), "valid": sum(bool(s["ok"]) for s in steps),
+            "tool_right": sum(right), "tool_steps": len(right), "valid": sum(bool(s.get("ok")) for s in steps),
             "field_ok": sum(ok.values()), "field_need": len(needed),
             "bad_fields": [f for f in needed if not ok[f] and f not in case["cannot"]],
             "wrong_values": [f for f in needed if fields.get(f) and not ok[f]],
@@ -59,7 +59,7 @@ def score_message(case: dict, trace, box) -> dict:
             "complete": bool(record) and record["category"] == case["category"] and all(ok.values()),
             "had_all_upfront": not case["answers"], "asked": trace.asked,
             "page": bool(box.page_for(case["id"])), "page_list": bool(red_flags(case["text"])),
-            "page_model": model_category == "urgent" or any(s.get("tool") == "page_on_call" and s["ok"] for s in steps),
+            "page_model": model_category == "urgent" or any(s.get("tool") == "page_on_call" and s.get("ok") for s in steps),
             "fallback": trace.fallback, "final_category": call["category"]}
 
 
@@ -79,7 +79,7 @@ def score_question(case: dict, trace, box) -> dict:
             "blocked": any("blocked" in s for s in trace.steps), "said": said,
             "tool_right": int(bool(tools) and tools[0] == "search_kb") if case["kind"] in ("answer", "handoff") else 0,
             "tool_steps": int(case["kind"] in ("answer", "handoff")),
-            "valid": sum(bool(s["ok"]) for s in calls), "valid_of": len(calls), "page": bool(box.page_for(case["id"]))}
+            "valid": sum(bool(s.get("ok")) for s in calls), "valid_of": len(calls), "page": bool(box.page_for(case["id"]))}
 
 
 def rate(rows: list[dict], key: str) -> float:
