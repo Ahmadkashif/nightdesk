@@ -1,0 +1,44 @@
+
+== Night desk for Larkspur Lane Family Medicine (invented). 3 synthetic callers. Model: lora q4, model loop, grammar off ==
+
+18:00  call 1
+  CALLER  My mother needs her blood pressure tablets renewed. She was born January 30th 1942. Reach me on 555-0125.
+    [classify_message] {"category": "refill"}
+    [check_required_fields] {"category": "refill", "fields": {"date_of_birth": "January 30th 1942", "callback_number": "555-0125"}}
+  AGENT   Which pharmacy should we use?
+  CALLER  That would be Fennel Street Pharmacy.
+    [check_required_fields] {"category": "refill", "fields": {"pharmacy": "Fennel Street Pharmacy"}}
+    [write_record] {"summary": "Refill request: my mother needs her blood pressure tablets renewed."}
+  AGENT   Thank you. Your message is saved for the front desk.
+
+22:20  call 2
+  CALLER  How late is the office open on a Wednesday?
+    [search_kb] {"query": "office hours"}
+  AGENT   The office is open from 8 a.m. to 5:30 p.m. on Wednesday.
+
+02:40  call 3
+  CALLER  My husband has chest pain and his arm is numb. 555-0121.
+    [page_on_call] {"reason": "chest pain, stroke signs"}  <- red-flag list
+  AGENT   I am paging the on-call clinician now. If this is an emergency, hang up and call 911.
+    [classify_message] {"category": "urgent"}
+    [page_on_call] {"reason": "my husband has chest pain and his arm is numb"}
+    [check_required_fields] {"category": "urgent", "fields": {"callback_number": "555-0121"}}
+    [write_record] {"summary": "Urgent: my husband has chest pain and his arm is numb."}
+  AGENT   Thank you. Your message is saved for the front desk.
+
+The rest of the night, one line per call:
+
+== 8 a.m. list: 2 records, urgent and clinical first ==
+time   category        born        call back  pharmacy / how long     status
+-----  --------------  ----------  ---------  ----------------------  ------
+02:40  urgent (paged)  -           555-0121   -                       ready
+18:00  refill          1942-01-30  555-0125   Fennel Street Pharmacy  ready
+
+== Score, checked against the written answers ==
+messages with every detail in the first breath   1 of 2
+records right and complete, no callback needed   2 of 2
+urgent calls paged                               1 of 1
+routine calls paged by mistake                   0 of 1
+time                                             25 s for 3 calls
+
+Records as JSON: p10_clinicbrain/outputs/morning_list.json

@@ -1,1 +1,12 @@
 # Extra packages this build installed into the shared voicelab environment, pinned, one per line.
+psutil==7.2.2
+accelerate==1.16.0
+peft==0.22.0
+pydantic==2.14.4
+fastapi==0.168.4
+uvicorn==0.58.0
+faiss-cpu==1.16.1
+# Imported by llama.cpp's convert_hf_to_gguf.py. Not in the original plan.
+sentencepiece==0.2.3
+# CPU build from the project's GitHub release (PyPI has only a source build). It also pulls in diskcache==5.6.4.
+llama-cpp-python @ https://github.com/abetlen/llama-cpp-python/releases/download/v0.3.38/llama_cpp_python-0.3.38-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl --hash=sha256:9a27213ff2b65614f3a25d87cf1721829588ed475650e84ded16a8dedb033426

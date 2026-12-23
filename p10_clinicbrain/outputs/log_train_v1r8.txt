@@ -1,0 +1,40 @@
+window held from 18:05:43, load 7.96 13.91 13.64
+load before start 7.96, threads 8
+trainable 540,672 of 494,573,440 weights (0.11%)
+step   1/35  loss 0.7269    136 tokens/s   0.4 min
+step   2/35  loss 0.5218    116 tokens/s   0.9 min
+step   3/35  loss 0.3064    115 tokens/s   1.4 min
+step   4/35  loss 0.3065    121 tokens/s   1.8 min
+step   5/35  loss 0.2478    111 tokens/s   2.5 min
+step   6/35  loss 0.3318    114 tokens/s   2.8 min
+step   7/35  loss 0.2477    117 tokens/s   3.2 min
+step   8/35  loss 0.2427    119 tokens/s   3.6 min
+step   9/35  loss 0.2059    119 tokens/s   4.0 min
+step  10/35  loss 0.1505    115 tokens/s   4.6 min
+step  11/35  loss 0.1182    117 tokens/s   5.0 min
+step  12/35  loss 0.1800    118 tokens/s   5.4 min
+step  13/35  loss 0.0822    114 tokens/s   6.1 min
+step  14/35  loss 0.1695    109 tokens/s   6.8 min
+step  15/35  loss 0.1564    106 tokens/s   7.5 min
+step  16/35  loss 0.1033    108 tokens/s   7.8 min
+step  17/35  loss 0.0851    108 tokens/s   8.3 min
+step  18/35  loss 0.0667    108 tokens/s   8.8 min
+step  19/35  loss 0.0851    108 tokens/s   9.3 min
+step  20/35  loss 0.0637    109 tokens/s   9.7 min
+step  21/35  loss 0.0808    110 tokens/s  10.2 min
+step  22/35  loss 0.0544    111 tokens/s  10.5 min
+step  23/35  loss 0.0865    110 tokens/s  11.1 min
+step  24/35  loss 0.0406    112 tokens/s  11.4 min
+step  25/35  loss 0.0546    113 tokens/s  11.8 min
+step  26/35  loss 0.0703    113 tokens/s  12.2 min
+step  27/35  loss 0.0976    114 tokens/s  12.6 min
+step  28/35  loss 0.0348    112 tokens/s  13.4 min
+step  29/35  loss 0.0411    112 tokens/s  13.9 min
+step  30/35  loss 0.0244    112 tokens/s  14.4 min
+step  31/35  loss 0.0231    106 tokens/s  15.7 min
+step  32/35  loss 0.0301    101 tokens/s  17.1 min
+step  33/35  loss 0.0341     99 tokens/s  17.9 min
+step  34/35  loss 0.0682     95 tokens/s  19.4 min
+ABORTED at the 19 minute limit after 34 steps
+19.38 min for 110,129 tokens, load at end 26.43
+window released 18:25:17, load 26.08 20.71 16.75

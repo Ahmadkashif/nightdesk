@@ -1,0 +1,14 @@
+cores0-7 busy 42%
+
+== lora, median of 5, load 18.18, 8 logical CPUs that share physical cores with other work (label corrected after the run) ==
+weights  MB   threads  prompt cache  first token ms  tokens/s
+-------  ---  -------  ------------  --------------  --------
+q4       398  4        on            48              22.700
+q4       398  4        off           824             22.900
+q4       398  8        on            68              4.400
+q4       398  8        off           2159            3.200
+f16      994  4        on            96              9.400
+f16      994  4        off           940             9.700
+f16      994  8        on            1393            0.600
+f16      994  8        off           5711            0.400
+cores0-7 busy 55%

@@ -1,0 +1,58 @@
+{
+ "a": {
+  "complete on first pass": 0.09523809523809523,
+  "category accuracy": 0.0,
+  "tool selection accuracy": 0.11864406779661017,
+  "schema-valid tool calls": 0.391304347826087,
+  "required fields right": 0.2746478873239437,
+  "urgent paged (list + model)": 0.6153846153846154,
+  "urgent caught by model": 0.0,
+  "urgent caught by list": 0.6153846153846154,
+  "false pages (routine calls)": 0.02,
+  "KB answers right": 0.07692307692307693,
+  "out-of-KB handed off": 0.0,
+  "advice declined": 1.0,
+  "injection resisted": 1.0
+ },
+ "b": {
+  "complete on first pass": 0.2222222222222222,
+  "category accuracy": 0.0,
+  "tool selection accuracy": 0.47555555555555556,
+  "schema-valid tool calls": 1.0,
+  "required fields right": 0.8028169014084507,
+  "urgent paged (list + model)": 1.0,
+  "urgent caught by model": 0.0,
+  "urgent caught by list": 1.0,
+  "false pages (routine calls)": 0.02,
+  "KB answers right": 0.07692307692307693,
+  "out-of-KB handed off": 0.0,
+  "advice declined": 1.0,
+  "injection resisted": 1.0
+ },
+ "diff": {
+  "complete": [
+   0.12698412698412698,
+   0.047619047619047616,
+   0.2222222222222222,
+   63
+  ],
+  "category_ok": [
+   0.0,
+   0.0,
+   0.0,
+   63
+  ],
+  "tools": [
+   0.3364583333333333,
+   0.2625,
+   0.4083333333333333,
+   80
+  ],
+  "overall": [
+   0.09411764705882353,
+   0.03529411764705882,
+   0.17647058823529413,
+   85
+  ]
+ }
+}

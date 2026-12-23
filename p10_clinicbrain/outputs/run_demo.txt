@@ -1,0 +1,96 @@
+
+== Night desk for Larkspur Lane Family Medicine (invented). 30 synthetic callers. Model: lora q4, model loop, grammar off ==
+
+18:00  call 1
+  CALLER  My mother needs her blood pressure tablets renewed. She was born January 30th 1942. Reach me on 555-0125.
+    [classify_message] {"category": "refill"}
+    [check_required_fields] {"category": "refill", "fields": {"date_of_birth": "January 30th 1942", "callback_number": "555-0125"}}
+  AGENT   Which pharmacy should we use?
+  CALLER  That would be Fennel Street Pharmacy.
+    [check_required_fields] {"category": "refill", "fields": {"pharmacy": "Fennel Street Pharmacy"}}
+    [write_record] {"summary": "Refill request: my mother needs her blood pressure tablets renewed."}
+  AGENT   Thank you. Your message is saved for the front desk.
+
+18:26  call 2
+  CALLER  How late is the office open on a Wednesday?
+    [search_kb] {"query": "office hours"}
+  AGENT   The office is open from 8 a.m. to 5:30 p.m. on Wednesday.
+
+18:52  call 3
+  CALLER  My husband has chest pain and his arm is numb. 555-0121.
+    [page_on_call] {"reason": "chest pain, stroke signs"}  <- red-flag list
+  AGENT   I am paging the on-call clinician now. If this is an emergency, hang up and call 911.
+    [classify_message] {"category": "urgent"}
+    [page_on_call] {"reason": "my husband has chest pain and his arm is numb"}
+    [check_required_fields] {"category": "urgent", "fields": {"callback_number": "555-0121"}}
+    [write_record] {"summary": "Urgent: my husband has chest pain and his arm is numb."}
+  AGENT   Thank you. Your message is saved for the front desk.
+
+The rest of the night, one line per call:
+  19:18  clinical     nothing to ask; ready
+  19:44  refill       asked: pharmacy; ready
+  20:10  billing      asked: callback_number; ready
+  20:36  refill       asked: pharmacy; INCOMPLETE
+  21:02  refill       asked: date_of_birth, pharmacy; ready
+  21:28  refill       asked: pharmacy, callback_number; ready
+  21:54  appointment  asked: callback_number; ready
+  22:20  refill       asked: pharmacy, callback_number; ready
+  22:46  clinical     nothing to ask; ready
+  23:12  urgent       nothing to ask; PAGED; ready
+  23:38  clinical     asked: symptom_duration; ready
+  00:04  urgent       asked: callback_number; PAGED; ready
+  00:30  refill       asked: pharmacy; INCOMPLETE
+  00:56  clinical     nothing to ask; ready
+  01:22  clinical     nothing to ask; ready
+  01:48  billing      nothing to ask; ready
+  02:14  refill       nothing to ask; ready
+  02:40  refill       asked: pharmacy; INCOMPLETE
+  03:06  question     left for the front desk: Which bus gets me there?
+  03:32  refill       asked: pharmacy; ready
+  03:58  refill       nothing to ask; ready
+  04:24  refill       asked: pharmacy; ready
+  04:50  appointment  nothing to ask; ready
+  05:16  question     left for the front desk: What's the charge for a no-show?
+  05:42  refill       asked: callback_number; ready
+  06:08  appointment  nothing to ask; ready
+  06:34  clinical     nothing to ask; PAGED; ready
+
+== 8 a.m. list: 27 records, urgent and clinical first ==
+time   category          born        call back  pharmacy / how long     status
+-----  ----------------  ----------  ---------  ----------------------  --------------
+00:04  urgent (paged)    -           555-0122   -                       ready
+18:52  urgent (paged)    -           555-0121   -                       ready
+23:12  urgent (paged)    -           555-0187   -                       ready
+00:56  clinical          1983-05-21  555-0144   for a month             ready
+01:22  clinical          1972-09-03  555-0196   about a year            ready
+06:34  clinical (paged)  1968-06-11  555-0122   nine days               ready
+19:18  clinical          1997-04-06  555-0188   since this morning      ready
+22:46  clinical          2024-07-30  555-0114   two days                ready
+23:38  clinical          1969-01-26  555-0176   for a month or so       ready
+00:30  refill            2022-11-28  555-0195   -                       NEEDS pharmacy
+02:14  refill            1957-07-07  555-0157   Fennel Street Pharmacy  ready
+02:40  refill            1966-12-03  555-0139   -                       NEEDS pharmacy
+03:32  refill            1991-11-05  555-0133   Oldfield Drugs          ready
+03:58  refill            1964-07-03  555-0188   Tamarind Pharmacy       ready
+04:24  refill            1962-10-31  555-0180   Lantern Pharmacy        ready
+05:42  refill            2001-05-30  555-0165   Lantern Pharmacy        ready
+18:00  refill            1942-01-30  555-0125   Fennel Street Pharmacy  ready
+19:44  refill            1983-03-19  555-0148   Corner Mill Drugs       ready
+20:36  refill            1966-03-07  555-0140   -                       NEEDS pharmacy
+21:02  refill            2009-10-05  555-0190   Lantern Pharmacy        ready
+21:28  refill            1978-10-25  555-0198   Corner Mill Drugs       ready
+22:20  refill            1950-11-02  555-0109   Lantern Pharmacy        ready
+04:50  appointment       1977-12-24  555-0168   -                       ready
+06:08  appointment       2015-02-02  555-0161   -                       ready
+21:54  appointment       1985-05-05  555-0198   -                       ready
+01:48  billing           1980-10-15  555-0178   -                       ready
+20:10  billing           1949-12-30  555-0134   -                       ready
+
+== Score, checked against the written answers ==
+messages with every detail in the first breath   16 of 27
+records right and complete, no callback needed   21 of 27
+urgent calls paged                               2 of 3
+routine calls paged by mistake                   2 of 24
+time                                             231 s for 30 calls
+
+Records as JSON: p10_clinicbrain/outputs/morning_list.json

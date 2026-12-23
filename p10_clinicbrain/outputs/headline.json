@@ -1,0 +1,113 @@
+{
+ "test_rules": [
+  [
+   "urgent calls NOT paged",
+   15,
+   22,
+   0.47318222782839336,
+   0.8363961264530752
+  ],
+  [
+   "routine calls that paged",
+   2,
+   88,
+   0.00625479714413793,
+   0.07912699062959425
+  ],
+  [
+   "records complete on first pass",
+   68,
+   110,
+   0.5248580322761885,
+   0.703529481602745
+  ],
+  [
+   "policy questions answered",
+   9,
+   23,
+   0.22157377982382145,
+   0.5921482039625402
+  ],
+  [
+   "policy questions handed off",
+   5,
+   23,
+   0.09663835601719065,
+   0.4190388018273492
+  ]
+ ],
+ "test_prompt_q4_model_free_1shot": [
+  [
+   "urgent calls NOT paged",
+   8,
+   11,
+   0.4343497069897537,
+   0.9025411942607853
+  ],
+  [
+   "routine calls that paged",
+   0,
+   44,
+   6.938893903907228e-18,
+   0.08029831778201396
+  ],
+  [
+   "records complete on first pass",
+   4,
+   55,
+   0.028643596503688543,
+   0.17260178091636796
+  ],
+  [
+   "policy questions answered",
+   1,
+   12,
+   0.014864709450773478,
+   0.35388592179859524
+  ],
+  [
+   "policy questions handed off",
+   0,
+   12,
+   0.0,
+   0.2425007574992425
+  ]
+ ],
+ "test_lora_q4_model_free_0shot": [
+  [
+   "urgent calls NOT paged",
+   4,
+   22,
+   0.07306766024105121,
+   0.38517021976637866
+  ],
+  [
+   "routine calls that paged",
+   5,
+   88,
+   0.024510666532829656,
+   0.1262009935427788
+  ],
+  [
+   "records complete on first pass",
+   90,
+   110,
+   0.7357842649287114,
+   0.8791051955145714
+  ],
+  [
+   "policy questions answered",
+   4,
+   23,
+   0.06978540350612772,
+   0.37138054785295666
+  ],
+  [
+   "policy questions handed off",
+   16,
+   23,
+   0.49133870939427393,
+   0.8439617197902755
+  ]
+ ]
+}

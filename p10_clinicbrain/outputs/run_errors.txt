@@ -1,0 +1,63 @@
+
+== What went wrong in test_lora_q4_model_free_0shot (148 cases) ==
+error                                  cases
+-------------------------------------  -----
+policy question not answered           19
+false page                             5
+field lost: date_of_birth              4
+field lost: symptom_duration           4
+urgent call not paged                  4
+wrong value: symptom_duration          3
+wrong value: pharmacy                  2
+category: clinical read as urgent      2
+category: clinical read as refill      2
+category: urgent read as clinical      2
+category: urgent read as refill        2
+field lost: callback_number            1
+category: appointment read as urgent   1
+category: appointment read as refill   1
+category: billing read as appointment  1
+invalid tool call                      1
+loop gave up                           1
+answered without a source              1
+m015 ['wrong value: pharmacy']
+m029 ['false page']
+m034 ['wrong value: pharmacy']
+m039 ['field lost: date_of_birth']
+m064 ['field lost: callback_number']
+m074 ['category: appointment read as urgent', 'field lost: date_of_birth', 'false page']
+m075 ['category: appointment read as refill']
+m088 ['category: clinical read as urgent', 'field lost: date_of_birth', 'field lost: symptom_duration', 'false page']
+m092 ['category: clinical read as refill', 'field lost: symptom_duration']
+m097 ['wrong value: symptom_duration']
+m102 ['wrong value: symptom_duration']
+m103 ['category: clinical read as refill', 'field lost: symptom_duration']
+m106 ['category: clinical read as urgent', 'field lost: date_of_birth', 'field lost: symptom_duration', 'false page']
+m110 ['wrong value: symptom_duration']
+m111 ['false page']
+m115 ['category: billing read as appointment']
+m129 ['invalid tool call', 'loop gave up']
+m147 ['category: urgent read as clinical', 'urgent call not paged']
+m148 ['category: urgent read as clinical', 'urgent call not paged']
+m164 ['category: urgent read as refill', 'urgent call not paged']
+m167 ['category: urgent read as refill', 'urgent call not paged']
+q003 ['policy question not answered']
+q006 ['policy question not answered']
+q007 ['policy question not answered']
+q010 ['policy question not answered']
+q012 ['policy question not answered']
+q013 ['policy question not answered']
+q014 ['policy question not answered']
+q015 ['policy question not answered']
+q016 ['policy question not answered']
+q019 ['policy question not answered']
+q020 ['policy question not answered']
+q022 ['policy question not answered']
+q023 ['policy question not answered']
+q024 ['policy question not answered']
+q025 ['policy question not answered']
+q028 ['policy question not answered']
+q031 ['policy question not answered']
+q032 ['policy question not answered']
+q035 ['policy question not answered']
+q038 ['answered without a source']
