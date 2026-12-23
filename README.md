@@ -18,7 +18,7 @@ All names, numbers, messages and policies are invented. Pages go to a local tabl
 
 ## Results on the test set
 
-148 cases (110 messages, 38 questions), scored once. The ranges are 95% intervals.
+148 cases (110 messages, 38 questions), scored once. Three bugs were fixed later: see [Changed after the test run](#changed-after-the-test-run). The ranges are 95% intervals.
 
 | Count | Result | Range |
 |---|---|---|
@@ -43,6 +43,29 @@ All names, numbers, messages and policies are invented. Pages go to a local tabl
 - **Quantized to Q4_K_M,** the model is 398 MB, down from 994 MB. On 74 cases no loss could be measured (+0.014, from -0.03 to +0.07).
 
 The training and test calls were written by the same author, so expect lower scores on real messages.
+
+## Changed after the test run
+
+The test set was scored once. After that, the 30-call demo showed three bugs that the tests had missed. I fixed them and gave each one a test.
+
+1. **"I don't know" was saved as a pharmacy.** The record was then marked ready.
+2. **A rescued record had an empty summary.** This is the record the code saves when the model fails.
+3. **The 911 line was missing** when only the model paged. The caller never heard "hang up and call 911".
+
+I also changed the `bad-json` fault switch, so it only breaks tool calls. It is off in every scored run.
+
+**Which numbers are from before the fixes:** all the model scores on this page, the speed figures and the paired comparisons. **From after the fixes:** the demo, the six fault runs and the unit tests.
+
+**Do the fixes move a score?**
+
+- **Rules:** I ran dev and test again with the fixed code. No score moved.
+- **LoRA, 148 cases:** I fed the saved model outputs through the fixed code, with no model run. The result is the same: 4 of 22 urgent calls not paged, 5 of 88 routine calls paged, 90 of 110 records complete, 4 of 23 policy questions answered. The original run stays the headline.
+- **How far that check goes:** 136 of the 148 cases could be replayed. In those, the fixed code shows the model exactly the same input at every step. The other 12 keep their saved score, because the saved text stops at 200 characters. No caller in those 12 says "I don't know", so the first fix has nothing to act on.
+- **One label changes.** Case m015 is still incomplete, but its error is now a missing pharmacy and not a wrong one. The saved error list shows the old label.
+- **Prompt only and 16-bit, 74 cases each:** no score moved in the replay. One question in each run could not be checked, which is at most 1 case in 74.
+- **Fixes 2 and 3** change what is saved as a summary and what is said. No score reads the summary, and the 911 line comes after the page is sent.
+
+Run the check with `./vl -m p10_clinicbrain.evals.replay test_lora_q4_model_free_0shot`. The output for both versions is in `p10_clinicbrain/outputs/run_replay.txt`.
 
 ## Run it
 

@@ -1,0 +1,74 @@
+=== code before the fixes (commit 3596d5c, with replay.py added) ===
+pharmacy fix in this code: False
+test_lora_q4_model_free_0shot: 148 cases, 136 replayed
+saved score kept, because the saved text is cut: m007, m039, m064, m082, m086, m091, m100, m101, m102, m104, m110, m148
+  of these, the caller said they didn't know something: none
+changed: nothing
+  urgent calls NOT paged             saved   4 of 22   replayed   4 of 22
+  routine calls that paged           saved   5 of 88   replayed   5 of 88
+  records complete on first pass     saved  90 of 110  replayed  90 of 110
+  policy questions answered          saved   4 of 23   replayed   4 of 23
+  policy questions handed off        saved  16 of 23   replayed  16 of 23
+474 model inputs, sha256 b95288fdf96ed150
+
+pharmacy fix in this code: False
+test_lora_f16_model_free_0shot: 74 cases, 65 replayed
+saved score kept, because the saved text is cut: m007, m082, m091, m098, m100, m102, m104, m110, q047
+  of these, the caller said they didn't know something: q047
+changed: nothing
+  urgent calls NOT paged             saved   1 of 11   replayed   1 of 11
+  routine calls that paged           saved   2 of 44   replayed   2 of 44
+  records complete on first pass     saved  49 of 55   replayed  49 of 55
+  policy questions answered          saved   2 of 12   replayed   2 of 12
+  policy questions handed off        saved   7 of 12   replayed   7 of 12
+216 model inputs, sha256 c871f5c87cfa437b
+
+pharmacy fix in this code: False
+test_prompt_q4_model_free_1shot: 74 cases, 64 replayed
+saved score kept, because the saved text is cut: m019, m031, m038, m070, m085, m088, m091, m171, q031, q041
+  of these, the caller said they didn't know something: q041
+changed: nothing
+  urgent calls NOT paged             saved   8 of 11   replayed   8 of 11
+  routine calls that paged           saved   0 of 44   replayed   0 of 44
+  records complete on first pass     saved   4 of 55   replayed   4 of 55
+  policy questions answered          saved   1 of 12   replayed   1 of 12
+  policy questions handed off        saved   0 of 12   replayed   0 of 12
+149 model inputs, sha256 878feb219aea77c5
+
+=== code after the fixes ===
+pharmacy fix in this code: True
+test_lora_q4_model_free_0shot: 148 cases, 136 replayed
+saved score kept, because the saved text is cut: m007, m039, m064, m082, m086, m091, m100, m101, m102, m104, m110, m148
+  of these, the caller said they didn't know something: none
+changed: m015 wrong_values: ['pharmacy'] -> []
+  urgent calls NOT paged             saved   4 of 22   replayed   4 of 22
+  routine calls that paged           saved   5 of 88   replayed   5 of 88
+  records complete on first pass     saved  90 of 110  replayed  90 of 110
+  policy questions answered          saved   4 of 23   replayed   4 of 23
+  policy questions handed off        saved  16 of 23   replayed  16 of 23
+474 model inputs, sha256 b95288fdf96ed150
+
+pharmacy fix in this code: True
+test_lora_f16_model_free_0shot: 74 cases, 65 replayed
+saved score kept, because the saved text is cut: m007, m082, m091, m098, m100, m102, m104, m110, q047
+  of these, the caller said they didn't know something: q047
+changed: nothing
+  urgent calls NOT paged             saved   1 of 11   replayed   1 of 11
+  routine calls that paged           saved   2 of 44   replayed   2 of 44
+  records complete on first pass     saved  49 of 55   replayed  49 of 55
+  policy questions answered          saved   2 of 12   replayed   2 of 12
+  policy questions handed off        saved   7 of 12   replayed   7 of 12
+216 model inputs, sha256 c871f5c87cfa437b
+
+pharmacy fix in this code: True
+test_prompt_q4_model_free_1shot: 74 cases, 64 replayed
+saved score kept, because the saved text is cut: m019, m031, m038, m070, m085, m088, m091, m171, q031, q041
+  of these, the caller said they didn't know something: q041
+changed: nothing
+  urgent calls NOT paged             saved   8 of 11   replayed   8 of 11
+  routine calls that paged           saved   0 of 44   replayed   0 of 44
+  records complete on first pass     saved   4 of 55   replayed   4 of 55
+  policy questions answered          saved   1 of 12   replayed   1 of 12
+  policy questions handed off        saved   0 of 12   replayed   0 of 12
+149 model inputs, sha256 878feb219aea77c5
+
