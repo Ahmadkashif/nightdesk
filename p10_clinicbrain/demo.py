@@ -49,7 +49,9 @@ def show_live(event: dict) -> None:
         print(f"  AGENT   {event['text']}", flush=True)
     elif event["type"] == "tool":
         source = f"  <- {event['source']}" if "source" in event else ""
-        print(f"    [{event['name']}] {json.dumps(event['args'])}{source}", flush=True)
+        note = "  (no answer the first time, tried again)" if event.get("timed_out") else ""
+        note += "  (first contact failed, backup paged)" if event["result"].get("attempts") == 2 else ""
+        print(f"    [{event['name']}] {json.dumps(event['args'])}{source}{note}", flush=True)
     else:
         print(f"    [repair] {event['text']}", flush=True)
 

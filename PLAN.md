@@ -1,6 +1,12 @@
 # Nightdesk build plan (P10 Clinic Agent Brain)
 
-Written 22 Dec 2026. Status: waiting for approval. No build code exists and nothing has been installed or downloaded.
+Written 22 Dec 2026, before any code. Status: approved on 22 Dec and built. The text below is the original plan. What changed:
+
+- 233 cases were written, not 260: 173 messages and 60 questions. 59 messages (34%) miss a field, not half.
+- Training used 280 whole calls and 70 steps, not 400 single turns and 50 steps. Rank 16 was kept, not 8. The tool name and category count 8 times in the loss.
+- `sentencepiece` was added for the GGUF converter.
+- Added files: `rules.py`, `console.py`, `latency.py` and `evals/build_cases.py`.
+- The prompt-only and 16-bit arms ran on one fixed half of the test set, because they were slow on shared cores.
 
 Figures marked **measured** come from a throwaway timing probe or a lookup on 22 Dec. Figures marked **estimate** are to be replaced by real runs.
 

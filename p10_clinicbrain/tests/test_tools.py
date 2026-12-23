@@ -43,6 +43,18 @@ def new_call(**kw):
     return box
 
 
+def test_not_knowing_is_not_a_pharmacy():
+    """The demo once saved "I don't know" as the pharmacy and called the record ready."""
+    box = ToolBox()
+    box.open_call("c1", "18:00")
+    box.hear("c1", "Refill please. March 4 1961. 555-0142. I don't know, sorry.")
+    box.run("c1", "classify_message", {"category": "refill"})
+    box.run("c1", "check_required_fields", {"category": "refill", "fields": {
+        "date_of_birth": "March 4 1961", "callback_number": "555-0142", "pharmacy": "I don't know"}})
+    box.run("c1", "write_record", {"summary": "Refill"})
+    assert box.record("c1")["missing"] == ["pharmacy"] and not box.record("c1")["complete"]
+
+
 def test_asks_for_pharmacy():
     box = new_call()
     box.hear("c1", "refill please, born March 4 1961, 555-0142")

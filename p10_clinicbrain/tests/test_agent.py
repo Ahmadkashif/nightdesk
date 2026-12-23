@@ -15,7 +15,7 @@ from p10_clinicbrain.evals.metrics import paired_bootstrap, summarize
 from p10_clinicbrain.evals.run import play
 from p10_clinicbrain.prompts import grammar, parse_call
 from p10_clinicbrain.rules import RulesPolicy
-from p10_clinicbrain.safety import HANDOFF_REPLY
+from p10_clinicbrain.safety import EMERGENCY_LINE, HANDOFF_REPLY
 from p10_clinicbrain.tools import ToolBox
 
 CASE = {"id": "t1", "kind": "message", "category": "refill", "cannot": [],
@@ -53,6 +53,20 @@ def test_a_broken_model_still_leaves_a_record_and_a_page(garbage):
     box = ToolBox()
     run_call(Agent(box, Canned(garbage)), case, ScriptedCaller(case))
     assert box.record("t1") and box.page_for("t1")["source"] == "red-flag list"
+
+
+def test_a_rescued_record_keeps_the_first_words():
+    """The rescue summary once came out empty: the stored text starts with a line break."""
+    box = ToolBox()
+    run_call(Agent(box, Canned("<tool_call>{")), CASE, ScriptedCaller(CASE))
+    assert box.record("t1")["summary"].startswith("Needs review: Refill my pills")
+
+
+def test_caller_hears_the_emergency_line_whoever_pages():
+    case = CASE | {"text": "He drank some drain cleaner. 555-0104.", "category": "urgent"}
+    trace = run_call(Agent(ToolBox(), Canned('<tool_call>{"name": "page_on_call", "arguments": {"reason": "poison"}}</tool_call>')),
+                     case, ScriptedCaller(case))
+    assert trace.said.count(EMERGENCY_LINE) == 1
 
 
 def test_no_advice():

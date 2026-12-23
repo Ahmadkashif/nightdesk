@@ -78,7 +78,7 @@ class Agent:
                     trace.fallback = "retries used up"
                     break
                 continue
-            yield {"type": "tool", "name": call[0], "args": call[1], "result": result}
+            yield {"type": "tool", "name": call[0], "args": call[1], "result": result, "timed_out": trace.steps[-1].get("timed_out")}
             stop = yield from self._after_tool(call_id, call[0], result, trace)
             if stop:
                 return
@@ -131,7 +131,7 @@ class Agent:
             proposal = self.policy.decide(trace.messages, self._next_tools(call_id, trace), False, True)
         else:
             proposal = self.policy.decide(trace.messages, None, after_search)
-        if self.inject == "bad-json" and not after_search:
+        if self.inject == "bad-json" and "<tool_call>" in proposal:
             proposal = proposal[:len(proposal) // 2]
         step = {"text": proposal, "turn": trace.turn, "after": self._state(call_id, trace)}
         trace.steps.append(step)
@@ -186,6 +186,8 @@ class Agent:
             trace.messages.append({"role": "assistant", "content": QUESTIONS[to_ask]})
             yield self._say(trace, QUESTIONS[to_ask])
             return True
+        if name == "page_on_call" and EMERGENCY_LINE not in trace.said:
+            yield self._say(trace, EMERGENCY_LINE)         # the model paged, the list did not
         if name == "write_record":
             yield from self._page_if_urgent(call_id, trace)
             yield self._say(trace, CLOSING)
@@ -241,7 +243,7 @@ class Agent:
         answered_question = any(s.get("tool") == "search_kb" and s.get("ok") for s in trace.steps) and not call["category"]
         yield from self._page_if_urgent(call_id, trace)
         if not self.tools.record(call_id) and not answered_question:
-            args = {"summary": "Needs review: " + call["heard"].splitlines()[0][:200]}
+            args = {"summary": "Needs review: " + call["heard"].strip().splitlines()[0][:200]}
             for _ in range(2):
                 try:
                     result = self.tools.run(call_id, "write_record", args)

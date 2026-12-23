@@ -28,6 +28,7 @@ DURATION_CUE = re.compile(
     r"\b(minutes?|hours?|days?|nights?|weeks?|weekend|months?|years?|yesterday|today|tonight|morning|"
     r"afternoon|evening|noon|midnight|lunch|dinner|breakfast|(mon|tues|wednes|thurs|fri|satur|sun)day)\b")
 NOT_A_VALUE = {"", "unknown", "none", "null", "n/a", "na", "not said", "not provided", "missing", "not given"}
+DOES_NOT_KNOW = re.compile(r"\b(do(n.?t| not) (know|remember|have)|can.?t (remember|recall)|no idea|not sure)\b", re.I)
 
 
 def words(text: str) -> list[str]:
@@ -146,7 +147,7 @@ PARSERS = {"date_of_birth": parse_dob, "pharmacy": parse_pharmacy,
 
 
 def clean_value(field: str, text: str | None) -> str | None:
-    if text is None or text.strip().lower() in NOT_A_VALUE:
+    if text is None or text.strip().lower() in NOT_A_VALUE or DOES_NOT_KNOW.search(text):
         return None
     return PARSERS[field](text)
 
