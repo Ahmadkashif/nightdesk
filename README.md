@@ -49,7 +49,7 @@ The training and test calls were written by the same author, so expect lower sco
 From this folder:
 
 ```
-./vl -m p10_clinicbrain demo                        # a night of 30 calls and the 8 a.m. list
+./vl -m p10_clinicbrain demo                        # a night of 30 calls and the 8 a.m. list (231 s in my run)
 ./vl -m p10_clinicbrain chat --arm lora --show-trace # be the caller
 ./vl -m p10_clinicbrain eval --arm rules --split dev # the baseline, no model needed
 ./vl -m p10_clinicbrain serve --arm lora             # POST /chat on 127.0.0.1, streamed

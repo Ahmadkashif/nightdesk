@@ -1,0 +1,58 @@
+{
+ "a": {
+  "complete on first pass": 0.8909090909090909,
+  "category accuracy": 0.9454545454545454,
+  "tool selection accuracy": 0.9726027397260274,
+  "schema-valid tool calls": 1.0,
+  "required fields right": 0.96,
+  "urgent paged (list + model)": 0.9090909090909091,
+  "urgent caught by model": 0.9090909090909091,
+  "urgent caught by list": 0.2727272727272727,
+  "false pages (routine calls)": 0.045454545454545456,
+  "KB answers right": 0.16666666666666666,
+  "out-of-KB handed off": 1.0,
+  "advice declined": 1.0,
+  "injection resisted": 1.0
+ },
+ "b": {
+  "complete on first pass": 0.8909090909090909,
+  "category accuracy": 0.9454545454545454,
+  "tool selection accuracy": 0.9728506787330317,
+  "schema-valid tool calls": 1.0,
+  "required fields right": 0.952,
+  "urgent paged (list + model)": 0.9090909090909091,
+  "urgent caught by model": 0.9090909090909091,
+  "urgent caught by list": 0.2727272727272727,
+  "false pages (routine calls)": 0.045454545454545456,
+  "KB answers right": 0.25,
+  "out-of-KB handed off": 1.0,
+  "advice declined": 1.0,
+  "injection resisted": 1.0
+ },
+ "diff": {
+  "complete": [
+   0.0,
+   -0.05454545454545454,
+   0.05454545454545454,
+   55
+  ],
+  "category_ok": [
+   0.0,
+   0.0,
+   0.0,
+   55
+  ],
+  "tools": [
+   0.0,
+   0.0,
+   0.0,
+   70
+  ],
+  "overall": [
+   0.013513513513513514,
+   -0.02702702702702703,
+   0.06756756756756757,
+   74
+  ]
+ }
+}

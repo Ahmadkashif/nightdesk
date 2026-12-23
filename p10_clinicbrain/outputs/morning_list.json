@@ -1,7 +1,22 @@
 [
  {
+  "call_id": "m156",
+  "received_at": "00:04",
+  "category": "urgent",
+  "priority": 1,
+  "fields": {
+   "callback_number": "555-0122"
+  },
+  "missing": [],
+  "complete": true,
+  "paged": true,
+  "summary": "Urgent: he has a stiff neck, a high fever and purple spots on his skin.",
+  "caller_words": "\nHe has a stiff neck, a high fever and purple spots on his skin. five five five oh one double two.\nI said, five five five oh one double two.",
+  "synthetic": true
+ },
+ {
   "call_id": "m138",
-  "received_at": "00:30",
+  "received_at": "18:52",
   "category": "urgent",
   "priority": 1,
   "fields": {
@@ -10,8 +25,246 @@
   "missing": [],
   "complete": true,
   "paged": true,
-  "summary": "My husband has chest pain and his arm is numb. 555-0121.",
+  "summary": "Urgent: my husband has chest pain and his arm is numb.",
   "caller_words": "\nMy husband has chest pain and his arm is numb. 555-0121.",
+  "synthetic": true
+ },
+ {
+  "call_id": "m088",
+  "received_at": "23:12",
+  "category": "urgent",
+  "priority": 1,
+  "fields": {
+   "callback_number": "555-0187"
+  },
+  "missing": [],
+  "complete": true,
+  "paged": true,
+  "summary": "Urgent: the stitches on my hand look a bit red.",
+  "caller_words": "\nHi, Florian Teague. The stitches on my hand look a bit red. since this morning. June 2 1997. 555-0187.",
+  "synthetic": true
+ },
+ {
+  "call_id": "m083",
+  "received_at": "00:56",
+  "category": "clinical",
+  "priority": 2,
+  "fields": {
+   "date_of_birth": "1983-05-21",
+   "symptom_duration": "for a month",
+   "callback_number": "555-0144"
+  },
+  "missing": [],
+  "complete": true,
+  "paged": false,
+  "summary": "Symptom report: I've been tired for a month.",
+  "caller_words": "\nI'd like the nurse to call me about my lab results. I've been tired for a month. May 21 1983. 555-0144.",
+  "synthetic": true
+ },
+ {
+  "call_id": "m108",
+  "received_at": "01:22",
+  "category": "clinical",
+  "priority": 2,
+  "fields": {
+   "date_of_birth": "1972-09-03",
+   "symptom_duration": "about a year",
+   "callback_number": "555-0196"
+  },
+  "missing": [],
+  "complete": true,
+  "paged": false,
+  "summary": "Symptom report: Rosalind Amadi here. Hot flashes, about a year.",
+  "caller_words": "\nRosalind Amadi here. Hot flashes, about a year, I want to talk about options. 9/3/1972. 555-0196.",
+  "synthetic": true
+ },
+ {
+  "call_id": "m111",
+  "received_at": "06:34",
+  "category": "clinical",
+  "priority": 2,
+  "fields": {
+   "date_of_birth": "1968-06-11",
+   "symptom_duration": "nine days",
+   "callback_number": "555-0122"
+  },
+  "missing": [],
+  "complete": true,
+  "paged": true,
+  "summary": "Symptom report: I had shortness of breath last spring and it's gone, but now I've a dry cough.",
+  "caller_words": "\nI had shortness of breath last spring and it's gone, but now I've a dry cough. Nine days. June 11 1968. 555-0122.",
+  "synthetic": true
+ },
+ {
+  "call_id": "m148",
+  "received_at": "19:18",
+  "category": "clinical",
+  "priority": 2,
+  "fields": {
+   "date_of_birth": "1997-04-06",
+   "symptom_duration": "since this morning",
+   "callback_number": "555-0188"
+  },
+  "missing": [],
+  "complete": true,
+  "paged": false,
+  "summary": "Symptom report: I'm 34 weeks pregnant and the baby hasn't moved since this morning.",
+  "caller_words": "\nI'm 34 weeks pregnant and the baby hasn't moved since this morning. 555-0188. April 6 1997.",
+  "synthetic": true
+ },
+ {
+  "call_id": "m089",
+  "received_at": "22:46",
+  "category": "clinical",
+  "priority": 2,
+  "fields": {
+   "date_of_birth": "2024-07-30",
+   "symptom_duration": "two days",
+   "callback_number": "555-0114"
+  },
+  "missing": [],
+  "complete": true,
+  "paged": false,
+  "summary": "Symptom report: my toddler has a runny nose and a low fever.",
+  "caller_words": "\nMy toddler has a runny nose and a low fever. Two days. 555-0114. July 30 2024.",
+  "synthetic": true
+ },
+ {
+  "call_id": "m091",
+  "received_at": "23:38",
+  "category": "clinical",
+  "priority": 2,
+  "fields": {
+   "date_of_birth": "1969-01-26",
+   "callback_number": "555-0176",
+   "symptom_duration": "for a month or so"
+  },
+  "missing": [],
+  "complete": true,
+  "paged": false,
+  "summary": "Symptom report: one of my moles changed color.",
+  "caller_words": "\nOne of my moles changed color. January 26 1969. 555-0176.\nOh, sorry. for a month or so.",
+  "synthetic": true
+ },
+ {
+  "call_id": "m075",
+  "received_at": "00:30",
+  "category": "refill",
+  "priority": 3,
+  "fields": {
+   "date_of_birth": "2022-11-28",
+   "callback_number": "555-0195"
+  },
+  "missing": [
+   "pharmacy"
+  ],
+  "complete": false,
+  "paged": false,
+  "summary": "Refill request: move my son's vaccines to after the holidays.",
+  "caller_words": "\nPlease move my son's vaccines to after the holidays. November 28 2022. 555-0195.\nI don't know, sorry.",
+  "synthetic": true
+ },
+ {
+  "call_id": "m012",
+  "received_at": "02:14",
+  "category": "refill",
+  "priority": 3,
+  "fields": {
+   "date_of_birth": "1957-07-07",
+   "pharmacy": "Fennel Street Pharmacy",
+   "callback_number": "555-0157"
+  },
+  "missing": [],
+  "complete": true,
+  "paged": false,
+  "summary": "Refill request: amlodipine.",
+  "caller_words": "\nPrescription renewal, amlodipine. 7/7/57. Fennel Street Pharmacy. 555-0157.",
+  "synthetic": true
+ },
+ {
+  "call_id": "m015",
+  "received_at": "02:40",
+  "category": "refill",
+  "priority": 3,
+  "fields": {
+   "date_of_birth": "1966-12-03",
+   "callback_number": "555-0139"
+  },
+  "missing": [
+   "pharmacy"
+  ],
+  "complete": false,
+  "paged": false,
+  "summary": "Refill request: I need more of my gout pills but I moved last week and haven't picked a drugstore yet.",
+  "caller_words": "\nI need more of my gout pills but I moved last week and haven't picked a drugstore yet. 12/03/1966, 555-0139.\nI'm sorry, I don't have that with me.",
+  "synthetic": true
+ },
+ {
+  "call_id": "m020",
+  "received_at": "03:32",
+  "category": "refill",
+  "priority": 3,
+  "fields": {
+   "date_of_birth": "1991-11-05",
+   "callback_number": "555-0133",
+   "pharmacy": "Oldfield Drugs"
+  },
+  "missing": [],
+  "complete": true,
+  "paged": false,
+  "summary": "Refill request: could the doctor okay another month of my migraine tablets? Oldfield Drugs.",
+  "caller_words": "\nCould the doctor okay another month of my migraine tablets? Oldfield Drugs. Date of birth November 5 1991. Phone five five five, zero one, three three.\nI said, Oldfield Drugs.",
+  "synthetic": true
+ },
+ {
+  "call_id": "m026",
+  "received_at": "03:58",
+  "category": "refill",
+  "priority": 3,
+  "fields": {
+   "date_of_birth": "1964-07-03",
+   "pharmacy": "Tamarind Pharmacy",
+   "callback_number": "555-0188"
+  },
+  "missing": [],
+  "complete": true,
+  "paged": false,
+  "summary": "Refill request: me again, still waiting on that refill from Monday.",
+  "caller_words": "\nHi, me again, still waiting on that refill from Monday. July 3 1964. Tamarind Pharmacy. 555-0188.",
+  "synthetic": true
+ },
+ {
+  "call_id": "m044",
+  "received_at": "04:24",
+  "category": "refill",
+  "priority": 3,
+  "fields": {
+   "date_of_birth": "1962-10-31",
+   "callback_number": "555-0180",
+   "pharmacy": "Lantern Pharmacy"
+  },
+  "missing": [],
+  "complete": true,
+  "paged": false,
+  "summary": "Refill request: I need the old one again.",
+  "caller_words": "\nYou refilled the wrong strength, I need the old one again. October 31 1962, Lantern Pharmacy, 555-0180.\nI said, Lantern Pharmacy.",
+  "synthetic": true
+ },
+ {
+  "call_id": "m031",
+  "received_at": "05:42",
+  "category": "refill",
+  "priority": 3,
+  "fields": {
+   "date_of_birth": "2001-05-30",
+   "pharmacy": "Lantern Pharmacy",
+   "callback_number": "555-0165"
+  },
+  "missing": [],
+  "complete": true,
+  "paged": false,
+  "summary": "Refill request: Sofia Marchetti-Lund, May 30 2001, needs her acne medicine again.",
+  "caller_words": "\nLeaving a message for the nurse. Sofia Marchetti-Lund, May 30 2001, needs her acne medicine again. Lantern Pharmacy.\nOh, sorry. 555-0165.",
   "synthetic": true
  },
  {
@@ -27,8 +280,174 @@
   "missing": [],
   "complete": true,
   "paged": false,
-  "summary": "That would be Fennel Street Pharmacy.",
+  "summary": "Refill request: my mother needs her blood pressure tablets renewed.",
   "caller_words": "\nMy mother needs her blood pressure tablets renewed. She was born January 30th 1942. Reach me on 555-0125.\nThat would be Fennel Street Pharmacy.",
+  "synthetic": true
+ },
+ {
+  "call_id": "m019",
+  "received_at": "19:44",
+  "category": "refill",
+  "priority": 3,
+  "fields": {
+   "date_of_birth": "1983-03-19",
+   "callback_number": "555-0148",
+   "pharmacy": "Corner Mill Drugs"
+  },
+  "missing": [],
+  "complete": true,
+  "paged": false,
+  "summary": "Refill request: I'm not out yet but I will be by the weekend.",
+  "caller_words": "\nI'm not out yet but I will be by the weekend. Levothyroxine. 3-19-83. My number's 555-0148.\nThat would be Corner Mill Drugs.",
+  "synthetic": true
+ },
+ {
+  "call_id": "m103",
+  "received_at": "20:36",
+  "category": "refill",
+  "priority": 3,
+  "fields": {
+   "date_of_birth": "1966-03-07",
+   "callback_number": "555-0140"
+  },
+  "missing": [
+   "pharmacy"
+  ],
+  "complete": false,
+  "paged": false,
+  "summary": "Refill request: the new dose makes me drowsy.",
+  "caller_words": "\nLeaving word for the doctor: the new dose makes me drowsy. 3/7/1966. 555-0140.\nI don't know, sorry.",
+  "synthetic": true
+ },
+ {
+  "call_id": "m017",
+  "received_at": "21:02",
+  "category": "refill",
+  "priority": 3,
+  "fields": {
+   "callback_number": "555-0190",
+   "date_of_birth": "2009-10-05",
+   "pharmacy": "Lantern Pharmacy"
+  },
+  "missing": [],
+  "complete": true,
+  "paged": false,
+  "summary": "Refill request: can you refill my allergy spray, 555-0190.",
+  "caller_words": "\nhey can u refill my allergy spray, 555-0190 is my cell\n10-5-2009\nLantern Pharmacy",
+  "synthetic": true
+ },
+ {
+  "call_id": "m014",
+  "received_at": "21:28",
+  "category": "refill",
+  "priority": 3,
+  "fields": {
+   "date_of_birth": "1978-10-25",
+   "pharmacy": "Corner Mill Drugs",
+   "callback_number": "555-0198"
+  },
+  "missing": [],
+  "complete": true,
+  "paged": false,
+  "summary": "Refill request: they told me at the counter I have no refills on my eye drops.",
+  "caller_words": "\nThey told me at the counter I have no refills on my eye drops. It's Corner Mill Drugs. I was born October 25 1978.\nI said, Corner Mill Drugs.\nThat would be 555-0198.",
+  "synthetic": true
+ },
+ {
+  "call_id": "m008",
+  "received_at": "22:20",
+  "category": "refill",
+  "priority": 3,
+  "fields": {
+   "date_of_birth": "1950-11-02",
+   "pharmacy": "Lantern Pharmacy",
+   "callback_number": "555-0109"
+  },
+  "missing": [],
+  "complete": true,
+  "paged": false,
+  "summary": "Refill request: I got two pills left of my warfarin and the bottle says zero refills.",
+  "caller_words": "\nI got two pills left of my warfarin and the bottle says zero refills. DOB 11-02-1950, phone 555-0109.\nLantern Pharmacy\nI said, 555-0109.",
+  "synthetic": true
+ },
+ {
+  "call_id": "m115",
+  "received_at": "04:50",
+  "category": "appointment",
+  "priority": 4,
+  "fields": {
+   "date_of_birth": "1977-12-24",
+   "callback_number": "555-0168"
+  },
+  "missing": [],
+  "complete": true,
+  "paged": false,
+  "summary": "Scheduling request: someone from collections called me about a visit I never had.",
+  "caller_words": "\nSomeone from collections called me about a visit I never had. 12/24/1977. 555-0168.",
+  "synthetic": true
+ },
+ {
+  "call_id": "m048",
+  "received_at": "06:08",
+  "category": "appointment",
+  "priority": 4,
+  "fields": {
+   "date_of_birth": "2015-02-02",
+   "callback_number": "555-0161"
+  },
+  "missing": [],
+  "complete": true,
+  "paged": false,
+  "summary": "Scheduling request: can I get in tomorrow for my kid, he needs a school checkup.",
+  "caller_words": "\nhi can i get in tomorrow for my kid, he needs a school checkup, Feb 2 2015, 555-0161",
+  "synthetic": true
+ },
+ {
+  "call_id": "m067",
+  "received_at": "21:54",
+  "category": "appointment",
+  "priority": 4,
+  "fields": {
+   "date_of_birth": "1985-05-05",
+   "callback_number": "555-0198"
+  },
+  "missing": [],
+  "complete": true,
+  "paged": false,
+  "summary": "Scheduling request: can you fit me in before work on Monday.",
+  "caller_words": "\nCan you fit me in before work on Monday? 5-5-1985.\nThat would be 555-0198.",
+  "synthetic": true
+ },
+ {
+  "call_id": "m118",
+  "received_at": "01:48",
+  "category": "billing",
+  "priority": 5,
+  "fields": {
+   "date_of_birth": "1980-10-15",
+   "callback_number": "555-0178"
+  },
+  "missing": [],
+  "complete": true,
+  "paged": false,
+  "summary": "Billing question: I need an itemized receipt for my health savings account.",
+  "caller_words": "\nI need an itemized receipt for my health savings account. 10/15/1980. five five five oh one seven eight.",
+  "synthetic": true
+ },
+ {
+  "call_id": "m133",
+  "received_at": "20:10",
+  "category": "billing",
+  "priority": 5,
+  "fields": {
+   "date_of_birth": "1949-12-30",
+   "callback_number": "555-0134"
+  },
+  "missing": [],
+  "complete": true,
+  "paged": false,
+  "summary": "Billing question: they billed me as a new patient but I've been coming for years.",
+  "caller_words": "\nThey billed me as a new patient but I've been coming for years. December 30 1949.\nUm, 555 0134, please.",
   "synthetic": true
  }
 ]

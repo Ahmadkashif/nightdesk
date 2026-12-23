@@ -1,6 +1,6 @@
 cores0-7 busy 13%
 Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  1.14it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  1.14it/s]
-llama_model_loader: loaded meta data with 31 key-value pairs and 290 tensors from /home/bizzroids/Desktop/code/personal-tech-positioning/learning/projects/p10-nightdesk/data/nightdesk/gguf/lora-f16.gguf (version GGUF V3 (latest))
+llama_model_loader: loaded meta data with 31 key-value pairs and 290 tensors from ./data/nightdesk/gguf/lora-f16.gguf (version GGUF V3 (latest))
 llama_model_loader: Dumping metadata keys/values. Note: KV overrides do not apply in this output.
 llama_model_loader: - kv   0:                       general.architecture str              = qwen2
 llama_model_loader: - kv   1:                               general.type str              = model
