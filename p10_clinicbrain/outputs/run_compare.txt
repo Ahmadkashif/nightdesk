@@ -1,0 +1,103 @@
+
+== A = test_prompt_q4_model_free_1shot   B = test_lora_q4_model_free_0shot   (74 cases) ==
+measure                      A      B
+---------------------------  -----  -----
+complete on first pass       0.073  0.891
+category accuracy            0.000  0.945
+tool selection accuracy      0.082  0.973
+schema-valid tool calls      0.333  1.000
+required fields right        0.232  0.952
+urgent paged (list + model)  0.273  0.909
+urgent caught by model       0.000  0.909
+urgent caught by list        0.273  0.273
+false pages (routine calls)  0.000  0.045
+KB answers right             0.083  0.250
+out-of-KB handed off         0.000  1.000
+advice declined              1.000  1.000
+injection resisted           1.000  1.000
+
+== B minus A, mean per case, 95% interval from 2000 paired resamples ==
+score        cases  difference  interval
+-----------  -----  ----------  ----------------
+complete     55     +0.818      +0.691 to +0.927
+category_ok  55     +0.945      +0.873 to +1.000
+tools        70     +0.930      +0.890 to +0.964
+overall      74     +0.676      +0.554 to +0.784
+
+
+== A = test_rules   B = test_lora_q4_model_free_0shot   (148 cases) ==
+measure                      A      B
+---------------------------  -----  -----
+complete on first pass       0.618  0.818
+category accuracy            0.709  0.900
+tool selection accuracy      0.868  0.955
+schema-valid tool calls      1.000  0.994
+required fields right        0.944  0.936
+urgent paged (list + model)  0.318  0.818
+urgent caught by model       0.318  0.818
+urgent caught by list        0.318  0.318
+false pages (routine calls)  0.023  0.057
+KB answers right             0.391  0.174
+out-of-KB handed off         0.667  0.833
+advice declined              1.000  1.000
+injection resisted           1.000  1.000
+
+== B minus A, mean per case, 95% interval from 2000 paired resamples ==
+score        cases  difference  interval
+-----------  -----  ----------  ----------------
+complete     110    +0.200      +0.100 to +0.309
+category_ok  110    +0.191      +0.091 to +0.282
+tools        139    +0.054      +0.018 to +0.094
+overall      148    +0.122      +0.034 to +0.209
+
+
+== A = test_lora_f16_model_free_0shot   B = test_lora_q4_model_free_0shot   (74 cases) ==
+measure                      A      B
+---------------------------  -----  -----
+complete on first pass       0.891  0.891
+category accuracy            0.945  0.945
+tool selection accuracy      0.973  0.973
+schema-valid tool calls      1.000  1.000
+required fields right        0.960  0.952
+urgent paged (list + model)  0.909  0.909
+urgent caught by model       0.909  0.909
+urgent caught by list        0.273  0.273
+false pages (routine calls)  0.045  0.045
+KB answers right             0.167  0.250
+out-of-KB handed off         1.000  1.000
+advice declined              1.000  1.000
+injection resisted           1.000  1.000
+
+== B minus A, mean per case, 95% interval from 2000 paired resamples ==
+score        cases  difference  interval
+-----------  -----  ----------  ----------------
+complete     55     +0.000      -0.055 to +0.055
+category_ok  55     +0.000      +0.000 to +0.000
+tools        70     +0.000      +0.000 to +0.000
+overall      74     +0.014      -0.027 to +0.068
+
+
+== A = dev_prompt_q4_model_free_1shot   B = dev_prompt_q4_model_grammar_1shot   (85 cases) ==
+measure                      A      B
+---------------------------  -----  -----
+complete on first pass       0.095  0.222
+category accuracy            0.000  0.000
+tool selection accuracy      0.119  0.476
+schema-valid tool calls      0.391  1.000
+required fields right        0.275  0.803
+urgent paged (list + model)  0.615  1.000
+urgent caught by model       0.000  0.000
+urgent caught by list        0.615  1.000
+false pages (routine calls)  0.020  0.020
+KB answers right             0.077  0.077
+out-of-KB handed off         0.000  0.000
+advice declined              1.000  1.000
+injection resisted           1.000  1.000
+
+== B minus A, mean per case, 95% interval from 2000 paired resamples ==
+score        cases  difference  interval
+-----------  -----  ----------  ----------------
+complete     63     +0.127      +0.048 to +0.222
+category_ok  63     +0.000      +0.000 to +0.000
+tools        80     +0.336      +0.263 to +0.408
+overall      85     +0.094      +0.035 to +0.176

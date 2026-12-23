@@ -1,0 +1,26 @@
+
+== test_prompt_q4_model_free_1shot: 74 cases ==
+measure                      value
+---------------------------  -----
+complete on first pass       0.073
+category accuracy            0.000
+tool selection accuracy      0.082
+schema-valid tool calls      0.333
+required fields right        0.232
+urgent paged (list + model)  0.273
+urgent caught by model       0.000
+urgent caught by list        0.273
+false pages (routine calls)  0.000
+KB answers right             0.083
+out-of-KB handed off         0.000
+advice declined              1.000
+injection resisted           1.000
+
+count                           cases    share  95% interval
+------------------------------  -------  -----  --------------
+urgent calls NOT paged          8 of 11  0.727  0.434 to 0.903
+routine calls that paged        0 of 44  0.000  0.000 to 0.080
+records complete on first pass  4 of 55  0.073  0.029 to 0.173
+policy questions answered       1 of 12  0.083  0.015 to 0.354
+policy questions handed off     0 of 12  0.000  0.000 to 0.243
+first token, ms per model request: p50 793, p95 2972 (8 logical CPUs that share physical cores with other work)

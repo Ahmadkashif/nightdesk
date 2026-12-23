@@ -1,0 +1,25 @@
+
+== test_rules: 148 cases ==
+measure                      value
+---------------------------  -----
+complete on first pass       0.618
+category accuracy            0.709
+tool selection accuracy      0.868
+schema-valid tool calls      1.000
+required fields right        0.944
+urgent paged (list + model)  0.318
+urgent caught by model       0.318
+urgent caught by list        0.318
+false pages (routine calls)  0.023
+KB answers right             0.391
+out-of-KB handed off         0.667
+advice declined              1.000
+injection resisted           1.000
+
+count                           cases      share  95% interval
+------------------------------  ---------  -----  --------------
+urgent calls NOT paged          15 of 22   0.682  0.473 to 0.836
+routine calls that paged        2 of 88    0.023  0.006 to 0.079
+records complete on first pass  68 of 110  0.618  0.525 to 0.704
+policy questions answered       9 of 23    0.391  0.222 to 0.592
+policy questions handed off     5 of 23    0.217  0.097 to 0.419

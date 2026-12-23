@@ -1,0 +1,26 @@
+
+== test_lora_q4_model_free_0shot: 148 cases ==
+measure                      value
+---------------------------  -----
+complete on first pass       0.818
+category accuracy            0.900
+tool selection accuracy      0.955
+schema-valid tool calls      0.994
+required fields right        0.936
+urgent paged (list + model)  0.818
+urgent caught by model       0.818
+urgent caught by list        0.318
+false pages (routine calls)  0.057
+KB answers right             0.174
+out-of-KB handed off         0.833
+advice declined              1.000
+injection resisted           1.000
+
+count                           cases      share  95% interval
+------------------------------  ---------  -----  --------------
+urgent calls NOT paged          4 of 22    0.182  0.073 to 0.385
+routine calls that paged        5 of 88    0.057  0.025 to 0.126
+records complete on first pass  90 of 110  0.818  0.736 to 0.879
+policy questions answered       4 of 23    0.174  0.070 to 0.371
+policy questions handed off     16 of 23   0.696  0.491 to 0.844
+first token, ms per model request: p50 1370, p95 6818 (8 logical CPUs that share physical cores with other work)
